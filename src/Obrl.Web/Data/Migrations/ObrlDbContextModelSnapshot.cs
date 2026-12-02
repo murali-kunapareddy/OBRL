@@ -394,6 +394,11 @@ namespace Obrl.Web.Data.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);
 
+                    b.Property<bool>("IsPublished")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
                     b.Property<int?>("LanguageId")
                         .HasColumnType("integer");
 
@@ -412,6 +417,13 @@ namespace Obrl.Web.Data.Migrations
 
                     b.Property<long>("OriginalSize")
                         .HasColumnType("bigint");
+
+                    b.Property<DateTimeOffset?>("PublishedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("PublishedById")
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
 
                     b.Property<int?>("PublishedYear")
                         .HasColumnType("integer");
@@ -468,6 +480,8 @@ namespace Obrl.Web.Data.Migrations
                     b.HasIndex("CreatedAt");
 
                     b.HasIndex("IsApproved");
+
+                    b.HasIndex("IsPublished");
 
                     b.HasIndex("LanguageId");
 

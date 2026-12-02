@@ -437,3 +437,22 @@ public sealed class PublisherNameInput
     [StringLength(200), Display(Name = "Name")]
     public string? Name { get; set; }
 }
+
+/// <summary>Admin > Bulk upload: many files, with categories and a language that apply to all of them (both optional).</summary>
+public sealed class BulkUploadVm
+{
+    [Display(Name = "Book files")]
+    public List<IFormFile> Files { get; set; } = [];
+
+    [Display(Name = "Categories")]
+    public List<int> CategoryIds { get; set; } = [];
+
+    [Display(Name = "Language")]
+    public int? LanguageId { get; set; }
+
+    public List<CategoryNode> AllCategories { get; set; } = [];
+    public List<BookLanguage> AllLanguages { get; set; } = [];
+}
+
+/// <summary>What happened to one file of a bulk upload. The page's script shows these as each file finishes.</summary>
+public sealed record BulkFileResult(string FileName, bool Ok, string? Error, Guid? BookId = null, string? Title = null);

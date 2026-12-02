@@ -14,6 +14,7 @@ namespace Obrl.Web.Services;
 /// end date). Users and Contributors can hold at most <see cref="Lending.MaxBooks"/> at once (see <see cref="Lending"/>).</item>
 /// <item>Category subscriptions only follow a category (its new books show on the dashboard); they do not open books.</item>
 /// <item>A book a Contributor uploads stays hidden from other readers until a Moderator approves it.</item>
+/// <item>A book Admins or Moderators upload is a draft, hidden from readers until one of them publishes it.</item>
 /// </list>
 /// </summary>
 public sealed class AccessService(ObrlDbContext db, TimeProvider clock)
@@ -31,7 +32,7 @@ public sealed class AccessService(ObrlDbContext db, TimeProvider clock)
         var active = ActiveBookSubscriptions(db, userId, now);
         return db.Books.Where(b =>
             b.UploadedById == userId
-            || (b.IsApproved && active.Any(s => s.BookId == b.Id)));
+            || (b.IsApproved && b.IsPublished && active.Any(s => s.BookId == b.Id)));
     }
 
     /// <summary>The user's book subscriptions that have not reached their end date.</summary>
@@ -45,7 +46,7 @@ public sealed class AccessService(ObrlDbContext db, TimeProvider clock)
     public static IQueryable<Subscription> SlotsInUse(ObrlDbContext db, string userId, DateTimeOffset now) =>
         ActiveBookSubscriptions(db, userId, now).Where(s => s.Book!.UploadedById != userId);
 
-    /// <summary>Approved, ready books in the categories the user follows (or their sub categories), whether or not they can read them.</summary>
+    /// <summary>Approved, published, ready books in the categories the user follows (or their sub categories), whether or not they can read them.</summary>
     public IQueryable<Book> FollowedBooks(ClaimsPrincipal user) => FollowedBooks(db, UserId(user));
 
     public static IQueryable<Book> FollowedBooks(ObrlDbContext db, string userId)
@@ -53,7 +54,7 @@ public sealed class AccessService(ObrlDbContext db, TimeProvider clock)
         var followedPaths = db.Subscriptions
             .Where(s => s.UserId == userId && s.CategoryId != null)
             .Select(s => s.Category!.Path);
-        return db.Books.Where(b => b.Status == BookStatus.Ready && b.IsApproved
+        return db.Books.Where(b => b.Status == BookStatus.Ready && b.IsApproved && b.IsPublished
             && b.Categories.Any(bc => followedPaths.Any(p => bc.Category!.Path.StartsWith(p))));
     }
 
@@ -62,7 +63,7 @@ public sealed class AccessService(ObrlDbContext db, TimeProvider clock)
         VisibleBooks(db, UserId(user), ReadsEverything(user)).Where(b => b.Status == BookStatus.Ready);
 
     public static IQueryable<Book> VisibleBooks(ObrlDbContext db, string userId, bool readsEverything) =>
-        readsEverything ? db.Books : db.Books.Where(b => b.IsApproved || b.UploadedById == userId);
+        readsEverything ? db.Books : db.Books.Where(b => (b.IsApproved && b.IsPublished) || b.UploadedById == userId);
 
     public Task<bool> CanReadAsync(ClaimsPrincipal user, Guid bookId, CancellationToken ct = default) =>
         ReadableBooks(user).AnyAsync(b => b.Id == bookId, ct);

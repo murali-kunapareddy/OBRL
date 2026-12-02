@@ -124,8 +124,18 @@
     });
 
     // ----- Confirm before destructive actions -----
+    // The button that sent the form can carry its own message (for forms with several actions).
     document.addEventListener("submit", function (e) {
-        var msg = e.target.getAttribute && e.target.getAttribute("data-confirm");
+        var byButton = e.submitter && e.submitter.getAttribute("data-confirm");
+        var msg = byButton || (e.target.getAttribute && e.target.getAttribute("data-confirm"));
         if (msg && !window.confirm(msg)) e.preventDefault();
+    });
+
+    // ----- "Select all" checkboxes: data-select-all="name" ticks every data-pick="name" box -----
+    document.querySelectorAll("[data-select-all]").forEach(function (all) {
+        var name = all.getAttribute("data-select-all");
+        all.addEventListener("change", function () {
+            document.querySelectorAll('[data-pick="' + name + '"]').forEach(function (c) { c.checked = all.checked; });
+        });
     });
 })();

@@ -16,12 +16,19 @@ namespace Obrl.Web.Controllers;
 [Authorize(Policy = Policies.CanContribute)]
 public class UploadsController(ObrlDbContext db, BookStorage storage, CoverService covers, ActivityLog log, IOptions<ObrlOptions> options, Notifications notify, TimeProvider clock, IStringLocalizer<SharedResource> L) : Controller
 {
-    public async Task<IActionResult> Index(CancellationToken ct)
+    /// <param name="show">"drafts" lists only books that are not published yet (Moderators and Admins).</param>
+    public async Task<IActionResult> Index(string? show, CancellationToken ct)
     {
         var userId = AccessService.UserId(User);
+        var seesAll = AccessService.ReadsEverything(User);
         var query = db.Books.AsNoTracking().Include(b => b.UploadedBy).Include(b => b.Translations).AsQueryable();
-        if (!AccessService.ReadsEverything(User)) query = query.Where(b => b.UploadedById == userId);
-        ViewBag.SeesAll = AccessService.ReadsEverything(User);
+        if (!seesAll) query = query.Where(b => b.UploadedById == userId);
+        var draftsOnly = seesAll && string.Equals(show, "drafts", StringComparison.OrdinalIgnoreCase);
+        if (draftsOnly) query = query.Where(b => !b.IsPublished);
+        ViewBag.SeesAll = seesAll;
+        ViewBag.DraftsOnly = draftsOnly;
+        ViewBag.DraftCount = seesAll ? await db.Books.CountAsync(b => !b.IsPublished, ct) : 0;
+        ViewBag.CanBulkUpload = User.IsInRole(Roles.Admin);
         return View(await query.OrderByDescending(b => b.CreatedAt).Take(500).ToListAsync(ct));
     }
 
@@ -57,12 +64,14 @@ public class UploadsController(ObrlDbContext db, BookStorage storage, CoverServi
         }
 
         var userId = AccessService.UserId(User);
+        // Moderators and Admins skip the review queue, but their books start as drafts until they publish them.
         var approvedOnUpload = AccessService.ReadsEverything(User);
         var book = new Book
         {
             IsApproved = approvedOnUpload,
             ApprovedById = approvedOnUpload ? userId : null,
             ApprovedAt = approvedOnUpload ? DateTimeOffset.UtcNow : null,
+            IsPublished = !approvedOnUpload,
             Title = vm.Title.Trim(),
             Author = Blank(vm.Author),
             Description = Blank(vm.Description),
@@ -90,15 +99,178 @@ public class UploadsController(ObrlDbContext db, BookStorage storage, CoverServi
         db.Books.Add(book);
         log.Add(ActivityTypes.BookUploaded, userId, book.Id, new { format, size = book.OriginalSize });
         await db.SaveChangesAsync(ct);
-        await notify.NewUploadAsync(book, userId, ct);
+        // A draft is only seen by Moderators and Admins, so nobody needs an email about it yet.
+        if (book.IsPublished) await notify.NewUploadAsync(book, userId, ct);
         var message = approvedOnUpload
-            ? L["“{0}” was uploaded and is being prepared. It usually takes under a minute.", book.Title].Value
+            ? L["“{0}” was uploaded as a draft and is being prepared. Readers will see it once you publish it.", book.Title].Value
             : L["“{0}” was uploaded. Readers will see it once a Moderator has approved it.", book.Title].Value;
         if (book.Mode == ReaderMode.Page && book.CoverSource == CoverSource.Default)
             message += " " + L["The first page is used as the cover. Once the book is ready, you can pick another page with the edit button."].Value;
         TempData["Message"] = message;
         return RedirectToAction(nameof(Index));
     }
+
+    /// <summary>Admins upload many books at once. Each becomes a draft titled after its file name; details come later.</summary>
+    [HttpGet, Authorize(Policy = Policies.AdminOnly)]
+    public async Task<IActionResult> Bulk(CancellationToken ct)
+    {
+        ViewBag.Accept = BookFormats.Accept;
+        ViewBag.MaxMb = options.Value.MaxUploadMegabytes;
+        var vm = new BulkUploadVm();
+        await FillBulkListsAsync(vm, ct);
+        return View(vm);
+    }
+
+    /// <summary>
+    /// Takes one or more files. The page's script sends one file per request (so each stays under the upload size
+    /// limit and gets its own result) and asks for JSON; without the script, the browser sends them all together.
+    /// </summary>
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Policy = Policies.AdminOnly)]
+    [RequestSizeLimit(long.MaxValue)] // the real limit is set in Program.cs from configuration
+    public async Task<IActionResult> Bulk(BulkUploadVm vm, CancellationToken ct)
+    {
+        var wantsJson = Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
+        var categoryIds = vm.CategoryIds.Distinct().ToList();
+        string? sharedError = null;
+        if (categoryIds.Count > 0 && await db.Categories.CountAsync(c => categoryIds.Contains(c.Id), ct) != categoryIds.Count)
+            sharedError = L["One of the categories no longer exists."].Value;
+        else if (vm.LanguageId is int languageId && !await db.BookLanguages.AnyAsync(l => l.Id == languageId, ct))
+            sharedError = L["That language is no longer on the list. Pick another one."].Value;
+        else if (vm.Files.Count == 0)
+            sharedError = L["Choose a file to upload."].Value;
+
+        var results = new List<BulkFileResult>();
+        if (sharedError is null)
+        {
+            var userId = AccessService.UserId(User);
+            foreach (var file in vm.Files)
+                results.Add(await AddDraftAsync(file, categoryIds, vm.LanguageId, userId, ct));
+        }
+
+        if (wantsJson)
+            return sharedError is null ? Json(results) : BadRequest(new { error = sharedError });
+        if (sharedError is not null)
+        {
+            ModelState.AddModelError(nameof(vm.Files), sharedError);
+            ViewBag.Accept = BookFormats.Accept;
+            ViewBag.MaxMb = options.Value.MaxUploadMegabytes;
+            await FillBulkListsAsync(vm, ct);
+            return View(vm);
+        }
+        var added = results.Count(r => r.Ok);
+        var failed = results.Where(r => !r.Ok).Select(r => $"{r.FileName}: {r.Error}").ToList();
+        TempData["Message"] = L["{0} of {1} books were uploaded as drafts. Edit their details, then publish them.", added, results.Count].Value
+            + (failed.Count > 0 ? " " + string.Join(" · ", failed) : "");
+        return RedirectToAction(nameof(Index), new { show = "drafts" });
+    }
+
+    /// <summary>One file of a bulk upload, saved as a draft book. The title is the file name without its extension.</summary>
+    private async Task<BulkFileResult> AddDraftAsync(IFormFile file, List<int> categoryIds, int? languageId, string userId, CancellationToken ct)
+    {
+        var fileName = BaseName(file.FileName);
+        var format = BookFormats.Normalize(fileName);
+        if (file.Length == 0) return new(fileName, false, L["The file is empty."].Value);
+        if (format is null) return new(fileName, false, L["This file type is not supported."].Value);
+
+        var now = clock.GetUtcNow();
+        var book = new Book
+        {
+            Title = TitleFromFileName(fileName),
+            IsApproved = true,
+            ApprovedById = userId,
+            ApprovedAt = now,
+            IsPublished = false,
+            LanguageId = languageId,
+            OriginalFileName = fileName.Length > 300 ? fileName[^300..] : fileName,
+            OriginalFormat = format,
+            OriginalSize = file.Length,
+            Mode = BookFormats.ModeFor(format),
+            UploadedById = userId,
+            Categories = categoryIds.Select(c => new BookCategory { CategoryId = c }).ToList(),
+        };
+        using (var ms = new MemoryStream())
+        {
+            await file.CopyToAsync(ms, ct);
+            await storage.WriteEncryptedAsync(storage.OriginalPath(book.Id), ms.ToArray(), ct);
+        }
+        db.Books.Add(book);
+        log.Add(ActivityTypes.BookUploaded, userId, book.Id, new { format, size = book.OriginalSize, bulk = true });
+        await db.SaveChangesAsync(ct);
+        db.ChangeTracker.Clear();
+        return new(fileName, true, null, book.Id, book.Title);
+    }
+
+    /// <summary>"The_Great-Book.v2.pdf" becomes "The_Great-Book.v2": the file name without its extension, at most 300 characters.</summary>
+    public static string TitleFromFileName(string fileName)
+    {
+        var name = BaseName(fileName);
+        var title = Path.GetFileNameWithoutExtension(name).Trim();
+        if (title.Length == 0) title = name.Trim();
+        if (title.Length == 0) title = "Untitled";
+        return title.Length > 300 ? title[..300].TrimEnd() : title;
+    }
+
+    /// <summary>The file name without any folder, whichever slash the browser used (some send "C:\\fakepath\\x.pdf").</summary>
+    private static string BaseName(string fileName) => Path.GetFileName(fileName.Replace('\\', '/'));
+
+    private async Task FillBulkListsAsync(BulkUploadVm vm, CancellationToken ct)
+    {
+        vm.AllCategories = (await CategoryTree.LoadAsync(db, ct)).Flatten();
+        vm.AllLanguages = await db.BookLanguages.AsNoTracking().OrderBy(l => l.SortOrder).ThenBy(l => l.Name).ToListAsync(ct);
+    }
+
+    /// <summary>
+    /// Moderators and Admins make books visible to readers. A book needs at least one category first, so readers can
+    /// find it; books without one are left as drafts and named in the message.
+    /// </summary>
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Policy = Policies.CanModerate)]
+    public async Task<IActionResult> Publish(List<Guid> ids, string? returnUrl, CancellationToken ct)
+    {
+        var books = await db.Books.Include(b => b.Categories).Where(b => ids.Contains(b.Id) && !b.IsPublished).ToListAsync(ct);
+        var userId = AccessService.UserId(User);
+        var now = clock.GetUtcNow();
+        var published = new List<string>();
+        var noCategory = new List<string>();
+        foreach (var book in books)
+        {
+            if (book.Categories.Count == 0) { noCategory.Add(book.Title); continue; }
+            book.IsPublished = true;
+            book.PublishedAt = now;
+            book.PublishedById = userId;
+            log.Add(ActivityTypes.BookPublished, userId, book.Id);
+            published.Add(book.Title);
+        }
+        await db.SaveChangesAsync(ct);
+
+        var message = ids.Count == 0 ? L["Select at least one book."].Value
+            : published.Count == 1 ? L["“{0}” is published. Readers can find it once it is ready.", published[0]].Value
+            : L["{0} books were published.", published.Count].Value;
+        if (noCategory.Count > 0)
+            message += " " + L["Add a category before publishing: {0}", string.Join(", ", noCategory)].Value;
+        TempData["Message"] = message;
+        return BackTo(returnUrl);
+    }
+
+    /// <summary>Hides published books from readers again. Subscriptions stay, and open again when the book is republished.</summary>
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Policy = Policies.CanModerate)]
+    public async Task<IActionResult> Unpublish(List<Guid> ids, string? returnUrl, CancellationToken ct)
+    {
+        var books = await db.Books.Where(b => ids.Contains(b.Id) && b.IsPublished).ToListAsync(ct);
+        var userId = AccessService.UserId(User);
+        foreach (var book in books)
+        {
+            book.IsPublished = false;
+            log.Add(ActivityTypes.BookUnpublished, userId, book.Id);
+        }
+        await db.SaveChangesAsync(ct);
+        TempData["Message"] = ids.Count == 0 ? L["Select at least one book."].Value
+            : books.Count == 1 ? L["“{0}” is hidden from readers until it is published again.", books[0].Title].Value
+            : L["{0} books were unpublished.", books.Count].Value;
+        return BackTo(returnUrl);
+    }
+
+    private IActionResult BackTo(string? returnUrl) =>
+        !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl) : RedirectToAction(nameof(Index));
 
     [HttpGet]
     public async Task<IActionResult> Edit(Guid id, string? returnUrl, CancellationToken ct)

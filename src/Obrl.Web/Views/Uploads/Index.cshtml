@@ -2,14 +2,33 @@
 @{
     ViewData["Title"] = L["Uploads"].Value;
     var seesAll = ViewBag.SeesAll == true;
+    var draftsOnly = ViewBag.DraftsOnly == true;
+    var draftCount = (int)(ViewBag.DraftCount ?? 0);
+    var canBulkUpload = ViewBag.CanBulkUpload == true;
+    var here = Context.Request.Path + Context.Request.QueryString;
 }
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
     <div>
         <h1 class="page-title">@(seesAll ? L["All books"] : L["My uploads"])</h1>
         <p class="page-sub">@L["Uploads are converted in the background. Refresh to see the latest status."]</p>
     </div>
-    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-cloud-arrow-up me-1"></i> @L["Upload a book"]</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" asp-action="Create"><i class="bi bi-cloud-arrow-up me-1"></i> @L["Upload a book"]</a>
+        @if (canBulkUpload)
+        {
+            <a class="btn btn-outline-primary" asp-action="Bulk"><i class="bi bi-cloud-upload me-1"></i> @L["Bulk upload"]</a>
+        }
+    </div>
 </div>
+
+@if (seesAll)
+{
+    <ul class="nav nav-pills mb-3">
+        <li class="nav-item"><a class="nav-link @(draftsOnly ? "" : "active")" asp-action="Index">@L["All books"]</a></li>
+        <li class="nav-item"><a class="nav-link @(draftsOnly ? "active" : "")" asp-action="Index" asp-route-show="drafts">@L["Drafts"] <span class="badge rounded-pill text-bg-secondary ms-1">@draftCount</span></a></li>
+    </ul>
+    <p class="small text-muted">@L["Books Moderators and Admins upload start as drafts that only they can see. Publish a book to put it in the library; unpublish it to hide it again."]</p>
+}
 
 @if (Model.Count == 0)
 {
@@ -17,16 +36,29 @@
 }
 else
 {
+    @if (seesAll)
+    {
+        <form method="post" id="bulk-actions" class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <input type="hidden" name="returnUrl" value="@here" />
+            <span class="small text-muted me-1">@L["With the selected books:"]</span>
+            <button class="btn btn-sm btn-success" asp-action="Publish"><i class="bi bi-megaphone me-1"></i>@L["Publish"]</button>
+            <button class="btn btn-sm btn-outline-secondary" asp-action="Unpublish" data-confirm="@L["Hide the selected books from readers until they are published again?"]"><i class="bi bi-eye-slash me-1"></i>@L["Unpublish"]</button>
+        </form>
+    }
     <div class="panel p-0">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
                 <thead>
-                    <tr><th>@L["Title"]</th><th class="d-none d-md-table-cell">@L["Format"]</th><th>@L["Status"]</th>@if (seesAll) { <th class="d-none d-lg-table-cell">@L["Uploaded by"]</th> }<th class="d-none d-md-table-cell">@L["Added"]</th><th></th></tr>
+                    <tr>@if (seesAll) { <th style="width:2rem"><input class="form-check-input" type="checkbox" data-select-all="book-pick" aria-label="@L["Select all"]" /></th> }<th>@L["Title"]</th><th class="d-none d-md-table-cell">@L["Format"]</th><th>@L["Status"]</th>@if (seesAll) { <th class="d-none d-lg-table-cell">@L["Uploaded by"]</th> }<th class="d-none d-md-table-cell">@L["Added"]</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach (var b in Model)
                     {
                         <tr>
+                            @if (seesAll)
+                            {
+                                <td><input class="form-check-input" type="checkbox" name="ids" value="@b.Id" form="bulk-actions" data-pick="book-pick" aria-label="@L["Select"] @b.Title" /></td>
+                            }
                             <td>
                                 <a href="/books/@b.Id">@b.Title</a><div class="small text-muted">@b.Author<span class="d-md-none"> · @b.OriginalFormat.ToUpperInvariant()</span></div>
                                 @if (b.Translations.Count > 0)
@@ -57,11 +89,23 @@ else
                                 {
                                     <span class="badge text-bg-warning">@L["Waiting for review"]</span>
                                 }
+                                @if (!b.IsPublished)
+                                {
+                                    <span class="badge text-bg-secondary">@L["Draft"]</span>
+                                }
                             </td>
                             @if (seesAll) { <td class="small d-none d-lg-table-cell">@b.UploadedBy?.Email</td> }
                             <td class="small text-muted d-none d-md-table-cell">@b.CreatedAt.ToString("yyyy-MM-dd")</td>
                             <td class="text-end text-nowrap">
                                 <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@b.Id" title="@L["Edit"]"><i class="bi bi-pencil"></i></a>
+                                @if (seesAll && !b.IsPublished)
+                                {
+                                    <form class="d-inline" method="post" asp-action="Publish">
+                                        <input type="hidden" name="ids" value="@b.Id" />
+                                        <input type="hidden" name="returnUrl" value="@here" />
+                                        <button class="btn btn-sm btn-outline-success" title="@L["Publish"]"><i class="bi bi-megaphone"></i></button>
+                                    </form>
+                                }
                                 @if (b.Status == BookStatus.Failed)
                                 {
                                     <form class="d-inline" method="post" asp-action="Retry" asp-route-id="@b.Id"><button class="btn btn-sm btn-outline-secondary" title="@L["Try again"]"><i class="bi bi-arrow-clockwise"></i></button></form>
@@ -77,3 +121,4 @@ else
         </div>
     </div>
 }
+

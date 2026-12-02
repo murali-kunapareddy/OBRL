@@ -13,6 +13,12 @@ public static class ReleaseNotes
 {
     public static readonly IReadOnlyList<Release> All =
     [
+        new("1.3", new DateOnly(2026, 12, 2), "Bulk upload and publishing",
+        [
+            "Admins can upload many books at once under Admin > Bulk upload. Each file becomes a draft titled after its file name, and the details can be filled in later.",
+            "Books that Moderators and Admins upload start as drafts that only they can see. Publish a book to put it in the library, or unpublish it to hide it again.",
+            "Publish or unpublish many books at once from All books, and see every draft under Drafts.",
+        ]),
         new("1.2", new DateOnly(2026, 11, 13), "Phones and tablets, library charts and publisher names in other languages",
         [
             "OBRL works on phones and tablets: the side menu opens from a button at the top or from More at the bottom, and the library's categories fold away under one button.",

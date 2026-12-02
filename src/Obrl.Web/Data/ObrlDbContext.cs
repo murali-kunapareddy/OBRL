@@ -74,6 +74,11 @@ public class ObrlDbContext(DbContextOptions<ObrlDbContext> options) : IdentityDb
             // Books that already exist when this column arrives were live before approval existed.
             e.Property(x => x.IsApproved).HasDefaultValue(true).HasSentinel(true);
             e.Property(x => x.ReviewNote).HasMaxLength(1000);
+            e.Ignore(x => x.IsListed);
+            e.HasIndex(x => x.IsPublished);
+            e.Property(x => x.PublishedById).HasMaxLength(450);
+            // Books that already exist when this column arrives were already in the library.
+            e.Property(x => x.IsPublished).HasDefaultValue(true).HasSentinel(true);
             // Full-text search over title, author and description (PostgreSQL only).
             if (Database.IsNpgsql())
             {

@@ -40,6 +40,10 @@
             {
                 <span class="badge text-bg-warning">@(b.RejectedAt is null ? L["Waiting for review"] : L["Not approved"])</span>
             }
+            @if (!b.IsPublished)
+            {
+                <span class="badge text-bg-secondary"><i class="bi bi-eye-slash me-1"></i>@L["Draft, not published"]</span>
+            }
         </div>
         @if (b.RatingCount > 0)
         {
@@ -99,8 +103,21 @@
                     <button class="btn btn-success btn-lg"><i class="bi bi-check2-circle"></i> @L["Approve"]</button>
                 </form>
             }
+            else if (Model.CanModerate && !b.IsPublished)
+            {
+                <form method="post" asp-controller="Uploads" asp-action="Publish">
+                    <input type="hidden" name="ids" value="@b.Id" />
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                    <button class="btn btn-success btn-lg"><i class="bi bi-megaphone"></i> @L["Publish"]</button>
+                </form>
+            }
             else if (Model.CanModerate)
             {
+                <form method="post" asp-controller="Uploads" asp-action="Unpublish" data-confirm="@L["Hide “{0}” from readers until it is published again?", text.Title]">
+                    <input type="hidden" name="ids" value="@b.Id" />
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                    <button class="btn btn-outline-secondary btn-lg"><i class="bi bi-eye-slash"></i> @L["Unpublish"]</button>
+                </form>
                 <form method="post" action="/moderation/books/@b.Id/reject" data-confirm="@L["Take “{0}” out of the library? The uploader can edit it and resubmit.", text.Title]">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="note" value="@L["Taken down by a Moderator."]" />
@@ -185,7 +202,7 @@
     </div>
 </div>
 
-@if (b.Status == BookStatus.Ready && b.IsApproved)
+@if (b.Status == BookStatus.Ready && b.IsListed)
 {
     <section class="book-social">
         @if (Model.CanRead)

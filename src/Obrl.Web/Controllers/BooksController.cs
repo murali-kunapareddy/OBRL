@@ -19,7 +19,7 @@ public class BooksController(ObrlDbContext db, AccessService access, Lending len
             .FirstOrDefaultAsync(b => b.Id == id, ct);
         if (book is null) return NotFound();
         var canEdit = CanEdit(book);
-        if ((book.Status != BookStatus.Ready || !book.IsApproved) && !canEdit) return NotFound();
+        if ((book.Status != BookStatus.Ready || !book.IsListed) && !canEdit) return NotFound();
 
         var tree = await CategoryTree.LoadAsync(db, ct);
         var isModerator = AccessService.ReadsEverything(User);
@@ -107,7 +107,7 @@ public class BooksController(ObrlDbContext db, AccessService access, Lending len
     public async Task<IActionResult> Subscribe(Guid id, CancellationToken ct)
     {
         var userId = AccessService.UserId(User);
-        if (!await db.Books.AnyAsync(b => b.Id == id && b.Status == BookStatus.Ready && b.IsApproved, ct)) return NotFound();
+        if (!await db.Books.AnyAsync(b => b.Id == id && b.Status == BookStatus.Ready && b.IsApproved && b.IsPublished, ct)) return NotFound();
         switch (await lending.SubscribeAsync(db, User, id, ct))
         {
             case SubscribeResult.Subscribed:
