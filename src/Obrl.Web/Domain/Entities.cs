@@ -147,6 +147,19 @@ public class Book
     public string? ReviewNote { get; set; }
     public DateTimeOffset? ApprovedAt { get; set; }
 
+    /// <summary>
+    /// Books that Admins and Moderators upload (one at a time or in bulk) start as drafts: only Moderators and
+    /// Admins see them until one of them publishes the book. A published book can be unpublished again to hide it.
+    /// Readers see a book only when it is both approved and published (<see cref="IsListed"/>).
+    /// Contributor uploads are published from the start and wait for approval instead.
+    /// </summary>
+    public bool IsPublished { get; set; } = true;
+    public DateTimeOffset? PublishedAt { get; set; }
+    public string? PublishedById { get; set; }
+
+    /// <summary>Whether readers can find the book: approved and published. Use in queries as <c>b.IsApproved &amp;&amp; b.IsPublished</c>.</summary>
+    public bool IsListed => IsApproved && IsPublished;
+
     /// <summary>Kept in step with the Ratings table so shelves can sort by it cheaply.</summary>
     public double RatingAverage { get; set; }
     public int RatingCount { get; set; }
@@ -413,6 +426,8 @@ public static class ActivityTypes
     public const string RoleChanged = "role_changed";
     public const string BookApproved = "book_approved";
     public const string BookRejected = "book_rejected";
+    public const string BookPublished = "book_published";
+    public const string BookUnpublished = "book_unpublished";
     public const string Rated = "rated";
     public const string Commented = "commented";
     public const string CommentDeleted = "comment_deleted";

@@ -2117,4 +2117,121 @@
   <data name="After editing a book, you go back to the page you started from." xml:space="preserve">
     <value>ಪುಸ್ತಕವನ್ನು ತಿದ್ದಿದ ನಂತರ, ನೀವು ಆರಂಭಿಸಿದ ಪುಟಕ್ಕೆ ಮರಳುತ್ತೀರಿ.</value>
   </data>
+  <data name="“{0}” was uploaded as a draft and is being prepared. Readers will see it once you publish it." xml:space="preserve">
+    <value>“{0}” ಕರಡಾಗಿ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ ಮತ್ತು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ. ನೀವು ಪ್ರಕಟಿಸಿದ ನಂತರ ಓದುಗರಿಗೆ ಕಾಣಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="{0} of {1} books were uploaded as drafts. Edit their details, then publish them." xml:space="preserve">
+    <value>{1} ಪುಸ್ತಕಗಳಲ್ಲಿ {0} ಕರಡುಗಳಾಗಿ ಅಪ್‌ಲೋಡ್ ಆಗಿವೆ. ಅವುಗಳ ವಿವರಗಳನ್ನು ಸಂಪಾದಿಸಿ, ನಂತರ ಪ್ರಕಟಿಸಿ.</value>
+  </data>
+  <data name="The file is empty." xml:space="preserve">
+    <value>ಫೈಲ್ ಖಾಲಿಯಾಗಿದೆ.</value>
+  </data>
+  <data name="Select at least one book." xml:space="preserve">
+    <value>ಕನಿಷ್ಠ ಒಂದು ಪುಸ್ತಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</value>
+  </data>
+  <data name="“{0}” is published. Readers can find it once it is ready." xml:space="preserve">
+    <value>“{0}” ಪ್ರಕಟವಾಗಿದೆ. ಸಿದ್ಧವಾದ ನಂತರ ಓದುಗರು ಅದನ್ನು ಕಾಣಬಹುದು.</value>
+  </data>
+  <data name="{0} books were published." xml:space="preserve">
+    <value>{0} ಪುಸ್ತಕಗಳು ಪ್ರಕಟವಾದವು.</value>
+  </data>
+  <data name="Add a category before publishing: {0}" xml:space="preserve">
+    <value>ಪ್ರಕಟಿಸುವ ಮೊದಲು ಒಂದು ವರ್ಗವನ್ನು ಸೇರಿಸಿ: {0}</value>
+  </data>
+  <data name="“{0}” is hidden from readers until it is published again." xml:space="preserve">
+    <value>“{0}” ಮತ್ತೆ ಪ್ರಕಟಿಸುವವರೆಗೆ ಓದುಗರಿಗೆ ಕಾಣಿಸುವುದಿಲ್ಲ.</value>
+  </data>
+  <data name="{0} books were unpublished." xml:space="preserve">
+    <value>{0} ಪುಸ್ತಕಗಳ ಪ್ರಕಟಣೆ ರದ್ದಾಗಿದೆ.</value>
+  </data>
+  <data name="Book files" xml:space="preserve">
+    <value>ಪುಸ್ತಕ ಫೈಲ್‌ಗಳು</value>
+  </data>
+  <data name="Bulk upload" xml:space="preserve">
+    <value>ಬೃಹತ್ ಅಪ್‌ಲೋಡ್</value>
+  </data>
+  <data name="Drafts" xml:space="preserve">
+    <value>ಕರಡುಗಳು</value>
+  </data>
+  <data name="Books Moderators and Admins upload start as drafts that only they can see. Publish a book to put it in the library; unpublish it to hide it again." xml:space="preserve">
+    <value>ಮಾಡರೇಟರ್‌ಗಳು ಮತ್ತು ನಿರ್ವಾಹಕರು ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಪುಸ್ತಕಗಳು ಕರಡುಗಳಾಗಿ ಆರಂಭವಾಗುತ್ತವೆ, ಅವು ಅವರಿಗೆ ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ. ಪುಸ್ತಕವನ್ನು ಗ್ರಂಥಾಲಯಕ್ಕೆ ಸೇರಿಸಲು ಪ್ರಕಟಿಸಿ; ಮತ್ತೆ ಮರೆಮಾಡಲು ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ.</value>
+  </data>
+  <data name="With the selected books:" xml:space="preserve">
+    <value>ಆಯ್ಕೆಮಾಡಿದ ಪುಸ್ತಕಗಳೊಂದಿಗೆ:</value>
+  </data>
+  <data name="Publish" xml:space="preserve">
+    <value>ಪ್ರಕಟಿಸಿ</value>
+  </data>
+  <data name="Hide the selected books from readers until they are published again?" xml:space="preserve">
+    <value>ಆಯ್ಕೆಮಾಡಿದ ಪುಸ್ತಕಗಳನ್ನು ಮತ್ತೆ ಪ್ರಕಟಿಸುವವರೆಗೆ ಓದುಗರಿಂದ ಮರೆಮಾಡಬೇಕೆ?</value>
+  </data>
+  <data name="Unpublish" xml:space="preserve">
+    <value>ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ</value>
+  </data>
+  <data name="Select all" xml:space="preserve">
+    <value>ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>ಆಯ್ಕೆಮಾಡಿ</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>ಕರಡು</value>
+  </data>
+  <data name="Upload many books at once. Each file becomes a draft titled after its file name. Add the details later, then publish the books so readers can see them." xml:space="preserve">
+    <value>ಒಮ್ಮೆಗೆ ಹಲವು ಪುಸ್ತಕಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಪ್ರತಿ ಫೈಲ್ ತನ್ನ ಫೈಲ್ ಹೆಸರಿನ ಶೀರ್ಷಿಕೆಯೊಂದಿಗೆ ಕರಡಾಗುತ್ತದೆ. ವಿವರಗಳನ್ನು ನಂತರ ಸೇರಿಸಿ, ಓದುಗರಿಗೆ ಕಾಣುವಂತೆ ಪುಸ್ತಕಗಳನ್ನು ಪ್ರಕಟಿಸಿ.</value>
+  </data>
+  <data name="Up to {0} MB per file." xml:space="preserve">
+    <value>ಪ್ರತಿ ಫೈಲ್‌ಗೆ {0} MB ವರೆಗೆ.</value>
+  </data>
+  <data name="Uploading…" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</value>
+  </data>
+  <data name="Uploaded" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ</value>
+  </data>
+  <data name="The file is larger than {0} MB." xml:space="preserve">
+    <value>ಫೈಲ್ {0} MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ.</value>
+  </data>
+  <data name="The upload stopped. Check the connection and try again." xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್ ನಿಂತುಹೋಯಿತು. ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value>
+  </data>
+  <data name="Uploads are still running. Leave the page anyway?" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್‌ಗಳು ಇನ್ನೂ ನಡೆಯುತ್ತಿವೆ. ಆದರೂ ಪುಟದಿಂದ ಹೊರಹೋಗಬೇಕೆ?</value>
+  </data>
+  <data name="Select several files at once with Ctrl or Shift. PDF, Word, EPUB and text files are supported." xml:space="preserve">
+    <value>Ctrl ಅಥವಾ Shift ಬಳಸಿ ಒಮ್ಮೆಗೆ ಹಲವು ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ. PDF, Word, EPUB ಮತ್ತು ಪಠ್ಯ ಫೈಲ್‌ಗಳಿಗೆ ಬೆಂಬಲವಿದೆ.</value>
+  </data>
+  <data name="Optional. Applies to every book in this upload." xml:space="preserve">
+    <value>ಐಚ್ಛಿಕ. ಈ ಅಪ್‌ಲೋಡ್‌ನ ಪ್ರತಿ ಪುಸ್ತಕಕ್ಕೂ ಅನ್ವಯಿಸುತ್ತದೆ.</value>
+  </data>
+  <data name="Optional. Applies to every book in this upload. A book needs at least one category before it can be published." xml:space="preserve">
+    <value>ಐಚ್ಛಿಕ. ಈ ಅಪ್‌ಲೋಡ್‌ನ ಪ್ರತಿ ಪುಸ್ತಕಕ್ಕೂ ಅನ್ವಯಿಸುತ್ತದೆ. ಪ್ರಕಟಿಸುವ ಮೊದಲು ಪುಸ್ತಕಕ್ಕೆ ಕನಿಷ್ಠ ಒಂದು ವರ್ಗ ಇರಬೇಕು.</value>
+  </data>
+  <data name="Upload all" xml:space="preserve">
+    <value>ಎಲ್ಲವನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</value>
+  </data>
+  <data name="Go to drafts" xml:space="preserve">
+    <value>ಕರಡುಗಳಿಗೆ ಹೋಗಿ</value>
+  </data>
+  <data name="Upload progress" xml:space="preserve">
+    <value>ಅಪ್‌ಲೋಡ್ ಪ್ರಗತಿ</value>
+  </data>
+  <data name="Draft, not published" xml:space="preserve">
+    <value>ಕರಡು, ಪ್ರಕಟವಾಗಿಲ್ಲ</value>
+  </data>
+  <data name="Hide “{0}” from readers until it is published again?" xml:space="preserve">
+    <value>“{0}” ಅನ್ನು ಮತ್ತೆ ಪ್ರಕಟಿಸುವವರೆಗೆ ಓದುಗರಿಂದ ಮರೆಮಾಡಬೇಕೆ?</value>
+  </data>
+  <data name="Bulk upload and publishing" xml:space="preserve">
+    <value>ಬೃಹತ್ ಅಪ್‌ಲೋಡ್ ಮತ್ತು ಪ್ರಕಟಣೆ</value>
+  </data>
+  <data name="Admins can upload many books at once under Admin &gt; Bulk upload. Each file becomes a draft titled after its file name, and the details can be filled in later." xml:space="preserve">
+    <value>ನಿರ್ವಾಹಕರು ನಿರ್ವಾಹಕ &gt; ಬೃಹತ್ ಅಪ್‌ಲೋಡ್‌ನಲ್ಲಿ ಒಮ್ಮೆಗೆ ಹಲವು ಪುಸ್ತಕಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದು. ಪ್ರತಿ ಫೈಲ್ ತನ್ನ ಫೈಲ್ ಹೆಸರಿನ ಶೀರ್ಷಿಕೆಯೊಂದಿಗೆ ಕರಡಾಗುತ್ತದೆ, ವಿವರಗಳನ್ನು ನಂತರ ತುಂಬಬಹುದು.</value>
+  </data>
+  <data name="Books that Moderators and Admins upload start as drafts that only they can see. Publish a book to put it in the library, or unpublish it to hide it again." xml:space="preserve">
+    <value>ಮಾಡರೇಟರ್‌ಗಳು ಮತ್ತು ನಿರ್ವಾಹಕರು ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಪುಸ್ತಕಗಳು ಕರಡುಗಳಾಗಿ ಆರಂಭವಾಗುತ್ತವೆ, ಅವು ಅವರಿಗೆ ಮಾತ್ರ ಕಾಣಿಸುತ್ತವೆ. ಪುಸ್ತಕವನ್ನು ಗ್ರಂಥಾಲಯಕ್ಕೆ ಸೇರಿಸಲು ಪ್ರಕಟಿಸಿ, ಅಥವಾ ಮತ್ತೆ ಮರೆಮಾಡಲು ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ.</value>
+  </data>
+  <data name="Publish or unpublish many books at once from All books, and see every draft under Drafts." xml:space="preserve">
+    <value>ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು ಪುಟದಿಂದ ಒಮ್ಮೆಗೆ ಹಲವು ಪುಸ್ತಕಗಳನ್ನು ಪ್ರಕಟಿಸಿ ಅಥವಾ ಪ್ರಕಟಣೆ ರದ್ದುಮಾಡಿ, ಎಲ್ಲಾ ಕರಡುಗಳನ್ನು ಕರಡುಗಳು ಅಡಿಯಲ್ಲಿ ನೋಡಿ.</value>
+  </data>
 </root>

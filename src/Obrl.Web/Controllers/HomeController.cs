@@ -29,8 +29,9 @@ public class HomeController(ObrlDbContext db, AccessService access, BookText boo
             .Select(b => new BookCard(b.Id, b.Title, b.Author, b.HasCover, b.Mode, true, null))
             .ToListAsync(ct);
 
-        // Newest books in the categories the member follows; locked ones show too, so they can subscribe.
-        var newBooks = await access.FollowedBooks(User).OrderByDescending(b => b.ReadyAt).Take(12)
+        // Newest books in the categories the member follows (a draft counts as new from when it is published); locked ones show too, so they can subscribe.
+        var newBooks = await access.FollowedBooks(User)
+            .OrderByDescending(b => b.PublishedAt != null && b.PublishedAt > b.ReadyAt ? b.PublishedAt : b.ReadyAt).Take(12)
             .Select(b => new BookCard(b.Id, b.Title, b.Author, b.HasCover, b.Mode, readable.Any(r => r.Id == b.Id), null))
             .ToListAsync(ct);
 

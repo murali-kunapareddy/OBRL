@@ -1,0 +1,70 @@
+@model BulkUploadVm
+@{
+    ViewData["Title"] = L["Bulk upload"].Value;
+}
+<h1 class="page-title">@L["Bulk upload"]</h1>
+<p class="page-sub">
+    @L["Upload many books at once. Each file becomes a draft titled after its file name. Add the details later, then publish the books so readers can see them."]
+    @L["Up to {0} MB per file.", (object)ViewBag.MaxMb]
+</p>
+
+<form method="post" enctype="multipart/form-data" class="panel" style="max-width:720px" asp-action="Bulk" id="bulk-form"
+      data-msg-uploading="@L["Uploading…"]" data-msg-done="@L["Uploaded"]" data-msg-failed="@L["Failed"]"
+      data-msg-too-big="@L["The file is larger than {0} MB.", (object)ViewBag.MaxMb]"
+      data-msg-summary="@L["{0} of {1} books were uploaded as drafts. Edit their details, then publish them."]"
+      data-msg-network="@L["The upload stopped. Check the connection and try again."]"
+      data-msg-leave="@L["Uploads are still running. Leave the page anyway?"]"
+      data-max-bytes="@(((int)ViewBag.MaxMb) * 1024L * 1024L)">
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Files" class="form-label fw-semibold"></label>
+        <input asp-for="Files" type="file" class="form-control" accept="@ViewBag.Accept" multiple required id="bulk-files" />
+        <div class="form-text">@L["Select several files at once with Ctrl or Shift. PDF, Word, EPUB and text files are supported."]</div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LanguageId" class="form-label fw-semibold"></label>
+        <select asp-for="LanguageId" class="form-select" style="max-width:20rem">
+            <option value="">@L["Choose…"]</option>
+            @foreach (var lang in Model.AllLanguages)
+            {
+                <option value="@lang.Id">@L[lang.Name]</option>
+            }
+        </select>
+        <div class="form-text">@L["Optional. Applies to every book in this upload."]</div>
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">@L["Categories"]</label>
+        <div class="form-text mt-0 mb-2">@L["Optional. Applies to every book in this upload. A book needs at least one category before it can be published."]</div>
+        @if (Model.AllCategories.Count > 0)
+        {
+            <div class="border rounded p-2" style="max-height:240px;overflow:auto">
+                @foreach (var c in Model.AllCategories)
+                {
+                    <div class="form-check" style="margin-left:@(c.Depth * 1.25)rem">
+                        <input class="form-check-input" type="checkbox" name="CategoryIds" value="@c.Id" id="cat-@c.Id" @(Model.CategoryIds.Contains(c.Id) ? "checked" : "") />
+                        <label class="form-check-label" for="cat-@c.Id">@c.Name</label>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" id="bulk-start"><i class="bi bi-cloud-arrow-up me-1"></i> @L["Upload all"]</button>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-show="drafts">@L["Go to drafts"]</a>
+    </div>
+
+    <div id="bulk-progress" class="mt-4" hidden>
+        <div class="progress mb-2" role="progressbar" aria-label="@L["Upload progress"]">
+            <div class="progress-bar" id="bulk-bar" style="width:0%"></div>
+        </div>
+        <div class="small mb-2" id="bulk-summary" aria-live="polite"></div>
+        <ul class="list-group small" id="bulk-list"></ul>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/bulk-upload.js" asp-append-version="true"></script>
+}

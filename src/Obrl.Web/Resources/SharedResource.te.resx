@@ -2117,4 +2117,121 @@
   <data name="After editing a book, you go back to the page you started from." xml:space="preserve">
     <value>పుస్తకాన్ని సవరించిన తర్వాత, మీరు మొదలుపెట్టిన పేజీకి తిరిగి వెళ్తారు.</value>
   </data>
+  <data name="“{0}” was uploaded as a draft and is being prepared. Readers will see it once you publish it." xml:space="preserve">
+    <value>“{0}” డ్రాఫ్ట్‌గా అప్‌లోడ్ అయింది, సిద్ధం చేయబడుతోంది. మీరు ప్రచురించిన తర్వాత పాఠకులకు కనిపిస్తుంది.</value>
+  </data>
+  <data name="{0} of {1} books were uploaded as drafts. Edit their details, then publish them." xml:space="preserve">
+    <value>{1} పుస్తకాలలో {0} డ్రాఫ్ట్‌లుగా అప్‌లోడ్ అయ్యాయి. వాటి వివరాలను సవరించి, ఆపై ప్రచురించండి.</value>
+  </data>
+  <data name="The file is empty." xml:space="preserve">
+    <value>ఫైల్ ఖాళీగా ఉంది.</value>
+  </data>
+  <data name="Select at least one book." xml:space="preserve">
+    <value>కనీసం ఒక పుస్తకాన్ని ఎంచుకోండి.</value>
+  </data>
+  <data name="“{0}” is published. Readers can find it once it is ready." xml:space="preserve">
+    <value>“{0}” ప్రచురించబడింది. సిద్ధమైన తర్వాత పాఠకులు దాన్ని కనుగొనవచ్చు.</value>
+  </data>
+  <data name="{0} books were published." xml:space="preserve">
+    <value>{0} పుస్తకాలు ప్రచురించబడ్డాయి.</value>
+  </data>
+  <data name="Add a category before publishing: {0}" xml:space="preserve">
+    <value>ప్రచురించే ముందు ఒక వర్గాన్ని జోడించండి: {0}</value>
+  </data>
+  <data name="“{0}” is hidden from readers until it is published again." xml:space="preserve">
+    <value>“{0}” మళ్లీ ప్రచురించే వరకు పాఠకులకు కనిపించదు.</value>
+  </data>
+  <data name="{0} books were unpublished." xml:space="preserve">
+    <value>{0} పుస్తకాల ప్రచురణ రద్దు చేయబడింది.</value>
+  </data>
+  <data name="Book files" xml:space="preserve">
+    <value>పుస్తక ఫైళ్లు</value>
+  </data>
+  <data name="Bulk upload" xml:space="preserve">
+    <value>బల్క్ అప్‌లోడ్</value>
+  </data>
+  <data name="Drafts" xml:space="preserve">
+    <value>డ్రాఫ్ట్‌లు</value>
+  </data>
+  <data name="Books Moderators and Admins upload start as drafts that only they can see. Publish a book to put it in the library; unpublish it to hide it again." xml:space="preserve">
+    <value>మోడరేటర్లు, అడ్మిన్‌లు అప్‌లోడ్ చేసే పుస్తకాలు డ్రాఫ్ట్‌లుగా మొదలవుతాయి, అవి వారికి మాత్రమే కనిపిస్తాయి. పుస్తకాన్ని గ్రంథాలయంలో ఉంచడానికి ప్రచురించండి; మళ్లీ దాచడానికి ప్రచురణ రద్దు చేయండి.</value>
+  </data>
+  <data name="With the selected books:" xml:space="preserve">
+    <value>ఎంచుకున్న పుస్తకాలతో:</value>
+  </data>
+  <data name="Publish" xml:space="preserve">
+    <value>ప్రచురించు</value>
+  </data>
+  <data name="Hide the selected books from readers until they are published again?" xml:space="preserve">
+    <value>ఎంచుకున్న పుస్తకాలను మళ్లీ ప్రచురించే వరకు పాఠకుల నుండి దాచాలా?</value>
+  </data>
+  <data name="Unpublish" xml:space="preserve">
+    <value>ప్రచురణ రద్దు</value>
+  </data>
+  <data name="Select all" xml:space="preserve">
+    <value>అన్నీ ఎంచుకోండి</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>ఎంచుకోండి</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>డ్రాఫ్ట్</value>
+  </data>
+  <data name="Upload many books at once. Each file becomes a draft titled after its file name. Add the details later, then publish the books so readers can see them." xml:space="preserve">
+    <value>ఒకేసారి చాలా పుస్తకాలను అప్‌లోడ్ చేయండి. ప్రతి ఫైల్ దాని ఫైల్ పేరుతో డ్రాఫ్ట్ అవుతుంది. వివరాలను తర్వాత జోడించి, పాఠకులకు కనిపించేలా పుస్తకాలను ప్రచురించండి.</value>
+  </data>
+  <data name="Up to {0} MB per file." xml:space="preserve">
+    <value>ఒక్కో ఫైల్‌కు {0} MB వరకు.</value>
+  </data>
+  <data name="Uploading…" xml:space="preserve">
+    <value>అప్‌లోడ్ అవుతోంది…</value>
+  </data>
+  <data name="Uploaded" xml:space="preserve">
+    <value>అప్‌లోడ్ అయింది</value>
+  </data>
+  <data name="The file is larger than {0} MB." xml:space="preserve">
+    <value>ఫైల్ {0} MB కంటే పెద్దది.</value>
+  </data>
+  <data name="The upload stopped. Check the connection and try again." xml:space="preserve">
+    <value>అప్‌లోడ్ ఆగిపోయింది. కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="Uploads are still running. Leave the page anyway?" xml:space="preserve">
+    <value>అప్‌లోడ్‌లు ఇంకా జరుగుతున్నాయి. అయినా పేజీ నుండి వెళ్లాలా?</value>
+  </data>
+  <data name="Select several files at once with Ctrl or Shift. PDF, Word, EPUB and text files are supported." xml:space="preserve">
+    <value>Ctrl లేదా Shift తో ఒకేసారి అనేక ఫైళ్లను ఎంచుకోండి. PDF, Word, EPUB, టెక్స్ట్ ఫైళ్లకు మద్దతు ఉంది.</value>
+  </data>
+  <data name="Optional. Applies to every book in this upload." xml:space="preserve">
+    <value>ఐచ్ఛికం. ఈ అప్‌లోడ్‌లోని ప్రతి పుస్తకానికి వర్తిస్తుంది.</value>
+  </data>
+  <data name="Optional. Applies to every book in this upload. A book needs at least one category before it can be published." xml:space="preserve">
+    <value>ఐచ్ఛికం. ఈ అప్‌లోడ్‌లోని ప్రతి పుస్తకానికి వర్తిస్తుంది. ప్రచురించే ముందు పుస్తకానికి కనీసం ఒక వర్గం ఉండాలి.</value>
+  </data>
+  <data name="Upload all" xml:space="preserve">
+    <value>అన్నీ అప్‌లోడ్ చేయండి</value>
+  </data>
+  <data name="Go to drafts" xml:space="preserve">
+    <value>డ్రాఫ్ట్‌లకు వెళ్లండి</value>
+  </data>
+  <data name="Upload progress" xml:space="preserve">
+    <value>అప్‌లోడ్ పురోగతి</value>
+  </data>
+  <data name="Draft, not published" xml:space="preserve">
+    <value>డ్రాఫ్ట్, ప్రచురించబడలేదు</value>
+  </data>
+  <data name="Hide “{0}” from readers until it is published again?" xml:space="preserve">
+    <value>“{0}”ని మళ్లీ ప్రచురించే వరకు పాఠకుల నుండి దాచాలా?</value>
+  </data>
+  <data name="Bulk upload and publishing" xml:space="preserve">
+    <value>బల్క్ అప్‌లోడ్, ప్రచురణ</value>
+  </data>
+  <data name="Admins can upload many books at once under Admin &gt; Bulk upload. Each file becomes a draft titled after its file name, and the details can be filled in later." xml:space="preserve">
+    <value>అడ్మిన్‌లు అడ్మిన్ &gt; బల్క్ అప్‌లోడ్‌లో ఒకేసారి చాలా పుస్తకాలను అప్‌లోడ్ చేయవచ్చు. ప్రతి ఫైల్ దాని ఫైల్ పేరుతో డ్రాఫ్ట్ అవుతుంది, వివరాలను తర్వాత నింపవచ్చు.</value>
+  </data>
+  <data name="Books that Moderators and Admins upload start as drafts that only they can see. Publish a book to put it in the library, or unpublish it to hide it again." xml:space="preserve">
+    <value>మోడరేటర్లు, అడ్మిన్‌లు అప్‌లోడ్ చేసే పుస్తకాలు డ్రాఫ్ట్‌లుగా మొదలవుతాయి, అవి వారికి మాత్రమే కనిపిస్తాయి. పుస్తకాన్ని గ్రంథాలయంలో ఉంచడానికి ప్రచురించండి, లేదా మళ్లీ దాచడానికి ప్రచురణ రద్దు చేయండి.</value>
+  </data>
+  <data name="Publish or unpublish many books at once from All books, and see every draft under Drafts." xml:space="preserve">
+    <value>అన్ని పుస్తకాలు పేజీ నుండి ఒకేసారి చాలా పుస్తకాలను ప్రచురించండి లేదా ప్రచురణ రద్దు చేయండి, అన్ని డ్రాఫ్ట్‌లను డ్రాఫ్ట్‌లు కింద చూడండి.</value>
+  </data>
 </root>
