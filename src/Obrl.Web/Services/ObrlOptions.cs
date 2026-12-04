@@ -56,6 +56,12 @@ public class ObrlOptions
     /// </summary>
     public string? PublicUrl { get; set; }
 
+    /// <summary>
+    /// The library's time zone, used to decide when a day, week or month ends for the scheduled emails, e.g.
+    /// "Asia/Kolkata". Empty uses the server's own time zone.
+    /// </summary>
+    public string? TimeZone { get; set; }
+
     public SeedOptions Seed { get; set; } = new();
 
     public EmailOptions Email { get; set; } = new();

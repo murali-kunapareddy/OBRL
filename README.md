@@ -1,35 +1,126 @@
 # OBRL: Online Book Reading Library
 
-A private, login-only online library. Members read books in a built-in reader and can't download them.
-It's built with ASP.NET Core MVC on .NET 10 and PostgreSQL, and runs on one Ubuntu server.
+A private, members-only online library. Members read books in a built-in reader and can't download them.
+Built with ASP.NET Core MVC on .NET 10 and PostgreSQL, fully open source, and runs on one Ubuntu server.
 
-Version 1.1 includes:
+**Current version: 1.4** · [Version history](#version-history) · [Deploy guide](docs/DEPLOY.md)
 
-- **Sign-in:** login only, accounts are created by admins, and everyone must set up a strong sign-in before using the library: a **passkey** (fingerprint, face or device PIN, phishing-resistant) or an **authenticator app** (password + code). Members can have both, and up to 10 passkeys. A member with only passkeys cannot sign in with the password alone. One active session per account, sign-out after inactivity (Admins choose 5 to 60 minutes; scrolling, typing and page turns count as activity, and a notice comes one minute before), lockout after 5 failed attempts, and passwords that appear in leak lists are refused.
-- **Disclaimer:** users must accept it before reading. Admins edit it, and every change creates a new version that users must accept again.
-- **Roles:**
-  - **User:** reads, subscribes (up to 5 books at a time) and bookmarks.
-  - **Contributor:** also uploads books, and reads their own books with no subscription and no end date.
-  - **Moderator:** also manages categories and all books, approves uploads, and moderates comments and the message board.
-  - **Admin:** also manages users, roles, the disclaimer and the activity log.
-- **Categories:** nested to any depth. Members follow categories (a category subscription): the newest books of a followed category and all its sub categories show on their dashboard.
-- **Book subscriptions:** to read a book, a member subscribes to it. Subscriptions are free. Users and Contributors can hold up to 5 at a time (`Obrl:MaxSubscribedBooks`), and each lasts 30 days, which Admins change under Admin > Settings (7, 14, 30, 60 or 90 days, or no end date). When a subscription ends or the member unsubscribes, the slot is free again, and an ended book can be subscribed to again. Contributors read the books they uploaded without a subscription; those never end and never use a slot. Moderators and Admins read every book.
-- **Uploads:** PDF, DOC, DOCX, ODT, RTF, EPUB, TXT, MD, plus MOBI, AZW3 and FB2 when Calibre is installed.
-- **Covers:** the uploader can add their own cover image (JPEG, PNG or WebP). After choosing it, a crop tool opens: move and zoom the picture inside a 2:3 frame, turn, straighten, mirror, and adjust brightness, contrast and colour. The same tool crops a page of the book (the "Crop and adjust" button next to the page number). Without one, they can pick a page of the book as the cover (PDF and Word books; the edit page shows pictures of the pages to pick from once the book is converted). If they do neither, the first page is used, and EPUB and text books use the e-book's own cover or one made from the title. The cover can be changed at any time from the edit page.
+## Contents
+
+- [Features](#features)
+- [How books are protected](#how-books-are-protected)
+- [Run it locally](#run-it-locally-development)
+- [Deploy to an Ubuntu VM](#deploy-to-an-ubuntu-vm)
+- [Keep the library on another server](#keep-the-library-on-another-server)
+- [Languages](#languages)
+- [Email](#email)
+- [Configuration](#configuration)
+- [Footer and version](#footer-and-version)
+- [Project layout](#project-layout)
+- [Open-source components](#open-source-components)
+
+## Features
+
+### Accounts and sign-in
+
+- **Members only.** Every page needs a signed-in member. There is no self-registration: Admins create accounts, and
+  OBRL can email the new member a temporary password with step-by-step setup instructions.
+- **Strong sign-in for everyone.** Before using the library, each member sets up a **passkey** (fingerprint, face or
+  device PIN, phishing-resistant) or an **authenticator app** (password plus a 6-digit code). Members can have both,
+  and up to 10 passkeys. A member with only passkeys cannot sign in with the password alone.
+- **Temporary passwords.** An Admin-given password must be changed at first sign-in, before anything else.
+- **Safe sessions.** One active session per account, sign-out after inactivity (Admins choose 5 to 60 minutes;
+  scrolling, typing and page turns count as activity, and a notice comes one minute before), lockout after 5 failed
+  attempts, and passwords found in leak lists are refused.
+- **Disclaimer.** Members accept it before reading. Admins edit it, and every change is a new version members accept
+  again. The current text is public at `/terms`.
+
+### Roles
+
+| Role | Can do |
+| --- | --- |
+| **User** | Read, subscribe to books (up to 5 at a time), follow categories, bookmark, rate, comment, use the message board |
+| **Contributor** | Everything a User can, plus upload books (they wait for approval) and read their own books with no subscription |
+| **Moderator** | Everything a Contributor can, plus manage categories and all books, approve uploads, publish drafts, and moderate comments and the board |
+| **Admin** | Everything, plus users and roles, the disclaimer, settings, book lists, bulk upload and the activity log |
+
+### Books and the library
+
+- **Formats:** PDF, DOC, DOCX, ODT, RTF, EPUB, TXT and MD, plus MOBI, AZW3 and FB2 when Calibre is installed.
+- **Book details:** title, author, description, language (from a list Admins keep), publisher (pick one or type a new
+  one) and year of publication. Title, author, description and publisher can be entered in every interface language.
+- **Covers:** the uploader's own image, a page of the book, or the first page (EPUB and text books use the e-book's
+  cover or one made from the title). A crop tool zooms, turns, straightens, mirrors and adjusts colour.
+- **Nested categories** to any depth, with names in every interface language. The library shows how many books each
+  category holds.
+- **Approval and drafts:** Contributor uploads wait in the Moderator's review queue. Moderator and Admin uploads start
+  as drafts that only they see until published; books can be unpublished again. A book needs a category to be published.
+- **Bulk upload (Admins):** many files at once, each a draft titled after its file name, then publish one or many.
+- **Search:** PostgreSQL full-text search over title, author and description in every language (web-search syntax such
+  as `"exact phrase"` and `-word`), plus partial matches.
+- **Library at a glance:** charts of books by language, the top publishers and categories, and the most read and top
+  rated books.
+
+### Subscriptions and reading
+
+- **Book subscriptions (free loans):** to read a book, a member subscribes to it. Users and Contributors hold up to 5 at
+  a time, and each lasts 30 days by default (Admins choose 7, 14, 30, 60 or 90 days, or no end). An ended book can be
+  subscribed to again. Moderators and Admins read every book.
+- **Following categories:** new books of a followed category (and its sub categories) show on the dashboard and in the
+  digests.
 - **Reader:**
   - **Page mode** (PDF and Word): watermarked page images with zoom, fit to width, fit to page and full screen.
-  - **Text mode** (EPUB and TXT): reflowing text with font size, font choice, line spacing and width, plus a table of contents.
-  - **Both modes:** bookmarks with notes, automatic resume, light, sepia and dark themes, keyboard and swipe navigation.
-- **Dashboard:** the latest message board topics, continue reading, bookmarked books, new books in your subscriptions, most read this month (distinct readers over 30 days) and top rated (a weighted average, so one 5-star vote does not beat many 4-star votes).
-- **Book approval:** books from Contributors wait in the Moderator's review queue before readers see them. A rejected book goes back to the uploader with a note, and editing it resubmits it. Moderator and Admin uploads skip the queue but start as **drafts** that only Moderators and Admins see; they publish a book (from its page, or several at once under All books > Drafts) to put it in the library, and can unpublish it to hide it again. A book needs at least one category before it can be published. Moderators can take any book down.
-- **Bulk upload (Admins):** Admin > Bulk upload takes many files at once. Each becomes a draft titled after its file name (without the extension), with an optional language and categories for the whole batch; the page sends the files one at a time, so `Obrl:MaxUploadMegabytes` applies per file. Fill in the details later, then publish.
-- **Ratings and comments:** readers of a book rate it from 1 to 5 stars and comment, with one level of replies. Members delete their own comments and report others. Reports land in the review queue, where a Moderator keeps or hides the comment.
-- **Message board:** every member can start topics and reply. Moderators pin, lock and hide topics and replies.
-- **Search:** PostgreSQL full-text search over title, author and description (web-search syntax such as `"exact phrase"` and `-word`), plus partial matches in title and author.
-- **Anti-spam:** posting, rating and reporting are limited to 10 a minute and 120 an hour per member. Member text is always shown as plain text.
-- **History:** sign-ins, failed sign-ins, uploads, books opened, subscriptions, bookmarks, ratings, comments, reports, approvals, board posts, moderator actions, rate-limit hits and access denials go to the `ActivityEvents` table.
+  - **Text mode** (EPUB and TXT): reflowing text with font size, font, line spacing and width, and a table of contents.
+  - **Both:** bookmarks with notes, automatic resume, light, sepia and dark themes, keyboard and swipe navigation.
+  - **Phones:** page turning at the bottom within reach of a thumb, pinch to zoom, tap the edges to turn pages.
+- **Dashboard:** message board topics, continue reading, bookmarked books, new books in followed categories, most read
+  this month and top rated (a weighted average, so one 5-star vote does not beat many 4-star votes).
 
-Phase 3 adds analytics.
+### Community
+
+- **Ratings and comments:** readers rate books from 1 to 5 stars and comment, with one level of replies. Members delete
+  their own comments and report others; reports go to the review queue.
+- **Message board:** topics and replies for everyone; Moderators pin, lock and hide.
+- **Anti-spam:** posting, rating and reporting are limited to 10 a minute and 120 an hour per member, and member text is
+  always shown as plain text.
+
+### Email notifications
+
+- **Welcome email:** the temporary password, the sign-in link and numbered setup steps (choose a password, set up an
+  authenticator app or passkey, accept the terms).
+- **Daily new books email:** one email a day listing the books added the day before, only on days when books were added.
+- **Weekly and monthly digests:** new books (those in followed categories first), the member's subscriptions, reading
+  and finished books, the most read, most subscribed and top rated books, and the library in numbers (books, authors,
+  publishers, categories, languages, members and active readers).
+- **Upload notices** to Moderators and Admins.
+- **Each member chooses** which emails they get on the **Email notifications** page, and every scheduled email has an
+  unsubscribe link (including the one-click button mail apps show). Admins turn each email on or off for everyone,
+  pick the hour they go out, and can send themselves a preview. See [Email](#email).
+
+### Look and feel
+
+- **Languages:** English, Telugu (తెలుగు) and Kannada (ಕನ್ನಡ), saved on the account. Emails come in the member's language.
+- **Themes:** light, dark, sepia or match the device.
+- **Phones and tablets:** a side menu that opens from a button, and a bottom bar with the main pages.
+- **Version history** at `/versions`, opened from the version number in the footer.
+
+### History and administration
+
+- **Activity log:** sign-ins, uploads, books opened, subscriptions, bookmarks, ratings, comments, approvals, board
+  posts, moderator actions, setting changes, emails, rate-limit hits and access denials go to the `ActivityEvents`
+  table, which Admins browse under Admin > Activity. Phase 3 adds analytics on top of it.
+
+## Version history
+
+| Version | Date | Highlights |
+| --- | --- | --- |
+| 1.4 | 4 Dec 2026 | Daily new books email, weekly and monthly digests, Email notifications page with unsubscribe links, better welcome email |
+| 1.3 | 2 Dec 2026 | Admin bulk upload, drafts and publishing |
+| 1.2 | 13 Nov 2026 | Phones and tablets, library charts and category counts, publisher names in other languages |
+| 1.1 | 5 to 6 Nov 2026 | Subscription limit and loan period, cover cropping, book language, publisher and year, email, remote library storage |
+| 1.0 | 2 to 4 Nov 2026 | Library, reader, approvals, ratings and comments, message board, search, passkeys, idle sign-out, English, Telugu and Kannada, translated book details and categories, covers, footer |
+
+The full list is in the app at `/versions` (`src/Obrl.Web/Services/ReleaseNotes.cs`).
 
 ## How books are protected
 
@@ -161,6 +252,11 @@ Books are read once per page and then served from the local page cache.
    its own snapshots, add `BACKUP_BOOKS=no` to `/etc/obrl/backup.env` to back up only the database and keys from the
    VPS. Either way, keep a copy of `/etc/obrl/master.key` off both servers.
 
+**Other ways to mount it:** SFTP-only storage works with `sshfs`, and a storage server you already reach with
+`rclone` (for example one another app such as Immich uses) can be mounted with `rclone mount`.
+[docs/DEPLOY.md, step 9](docs/DEPLOY.md#step-9-keep-the-books-on-the-storage-server) covers NFS, SMB, sshfs and rclone
+step by step.
+
 **Object storage (S3, MinIO, Backblaze B2, Wasabi)** would also work, but OBRL reads and writes files directly, so it
 would need a storage layer in the code. A quick alternative is mounting a bucket with `rclone mount` and treating it
 like the share above, but rclone's file cache makes writes less reliable than NFS. Choose NFS or SMB unless your
@@ -199,6 +295,32 @@ When you add new interface text, wrap it in `L["..."]` and add the entry to ever
 catches anything left out. Text that reaches the interface at run time (Identity's own messages, script text, role
 names) is listed in `Localization/ExtraText.cs`.
 
+## Email
+
+OBRL sends email through any SMTP server (your domain's mail host, Zoho, Google Workspace, Microsoft 365, Brevo,
+Mailgun, Amazon SES, a local Postfix...). Nothing is emailed until `Obrl:Email:Host` and `Obrl:Email:FromAddress` are
+set, and scheduled emails also need `Obrl:PublicUrl` so their links point at the library.
+[docs/DEPLOY.md, step 6.1](docs/DEPLOY.md#61-email) shows how.
+
+| Email | Who gets it | When |
+| --- | --- | --- |
+| Welcome / new temporary password | The member | When an Admin creates the account or sets a new temporary password, if "email it" is ticked |
+| Book uploaded | Moderators and Admins who want it | At every upload |
+| New books | Members who want it (on for new members) | Daily at the send hour, for the day before; only when books were added |
+| Weekly digest | Members who want it (on for new members) | Mondays at the send hour, for Monday to Sunday before |
+| Monthly digest | Members who turn it on | The 1st at the send hour, for the month before |
+
+- **Members** choose on **Email notifications** (in the menu, `/notifications`). Every scheduled email ends with a
+  link to that page and an unsubscribe link that works without signing in, and carries `List-Unsubscribe` headers so
+  mail apps show their own one-click unsubscribe.
+- **Admins** turn each email on or off for everyone, pick the send hour (default 07:00) and send themselves a test
+  email or a preview of each scheduled email under **Admin > Settings**.
+- **Time zone:** days, weeks and months follow `Obrl:TimeZone` (for example `Asia/Kolkata`), or the server's time
+  zone when it is empty.
+- **Never twice:** each scheduled email is recorded per member and period in the `EmailDeliveries` table before it is
+  sent, so restarts don't repeat it. A failed send is tried again an hour later, up to 3 times. If OBRL was down at
+  the send hour, it catches up later that day (new books), within 2 days (weekly) or 3 days (monthly).
+
 ## Configuration
 
 Set these in `appsettings.json`, or as environment variables in `/etc/obrl/obrl.env` (use `__` instead of `:`).
@@ -219,15 +341,15 @@ Set these in `appsettings.json`, or as environment variables in `/etc/obrl/obrl.
 | `Obrl:LibreOfficePath` / `CalibreConvertPath` | `soffice` / `ebook-convert` | Conversion tools |
 | `Obrl:Seed:AdminEmail` / `AdminPassword` | | Creates the first admin when none exists |
 | `Obrl:CopyrightHolder` | `OBRL` | Name after "©" in the footer |
-| `Obrl:PublicUrl` | empty | Address members open, e.g. `https://books.example.org`, used for links in emails. Empty uses the address of the request that sent the email |
+| `Obrl:PublicUrl` | empty | Address members open, e.g. `https://books.example.org`, used for links in emails. Required for the scheduled emails; the others fall back to the address of the request that sent them |
 | `Obrl:Email:Host` / `Port` | empty / `587` | SMTP server. Email is off until `Host` and `FromAddress` are set |
 | `Obrl:Email:Security` | `Auto` | `Auto` (SSL on port 465, STARTTLS otherwise), `StartTls`, `SslOnConnect` or `None` |
 | `Obrl:Email:Username` / `Password` | empty | SMTP sign-in. Put the password in `/etc/obrl/obrl.env` (`Obrl__Email__Password=...`), never in `appsettings.json` |
 | `Obrl:Email:FromAddress` / `FromName` | empty / `OBRL` | Sender of every email |
+| `Obrl:TimeZone` | empty | Time zone for the scheduled emails' days, weeks and months, e.g. `Asia/Kolkata`. Empty uses the server's |
 
-Which emails go out (new uploads to Moderators and Admins; sign-in details to new members) is chosen under
-Admin > Settings, where Admins can also send themselves a test email. The book language list and publishers are kept
-under Admin > Book lists.
+Which emails go out, and at what hour, is chosen under Admin > Settings (see [Email](#email)). The book language list
+and publishers are kept under Admin > Book lists.
 
 ## Footer and version
 
@@ -235,11 +357,11 @@ Every page ends with a footer showing the copyright, a link to **Terms & Conditi
 also before signing in) and the version. Terms & Conditions shows the current disclaimer, the text members accept
 before reading, so Admins keep editing it in one place: Admin > Disclaimer.
 
-The version reads `major.minor.build`, for example `v1.1.126D67F3B0D9`. Click it to open the **version history**
+The version reads `major.minor.build`, for example `v1.4.126D6DDF1C2E`. Click it to open the **version history**
 (`/versions`, also open before signing in), a summary of every release. The entries are in
 `src/Obrl.Web/Services/ReleaseNotes.cs`; add one at the top for each release, and its text to the language files.
 
-- `major.minor` is `<ObrlVersion>` in `src/Obrl.Web/Obrl.Web.csproj` (now `1.1`). Change it by hand for a release.
+- `major.minor` is `<ObrlVersion>` in `src/Obrl.Web/Obrl.Web.csproj` (now `1.4`). Change it by hand for a release.
 - `build` is the build time in UTC written as `yyyyMMddHHmmss` and converted to hexadecimal
   (`20261104023944` → `126D67E87988`). Hover over it to see the time; to decode it yourself, convert the hex back to
   decimal. To pin a build number, pass `-p:ObrlBuildTimestamp=20261104023944` to `dotnet build` or `dotnet publish`.
@@ -254,7 +376,8 @@ src/Obrl.Web/
   Localization/       Interface languages, translated validation and Identity messages
   Resources/          Translations (SharedResource.{language}.resx)
   Security/           Session rules (single session, required 2FA, disclaimer), sign-in manager, password check
-  Services/           Access rules, encryption, signed URLs, storage, activity log
+  Services/           Access rules, encryption, signed URLs, storage, activity log, release notes
+  Services/Email/     SMTP sending (MailKit), welcome and upload emails, daily new books email and digests
   Services/Ingest/    Upload conversion (LibreOffice, Calibre, EPUB/TXT import) and the background worker
   Services/Rendering/ Page rendering (PDFium), watermarking and covers (SkiaSharp)
   Views/, wwwroot/    Razor views, themes (css/site.css), reader (js/reader.js, css/reader.css)
@@ -276,6 +399,7 @@ To add a theme, copy a block, change the colours, and add a button with `data-th
 | SkiaSharp | MIT | Watermarks, covers |
 | VersOne.Epub | Unlicense | EPUB reading |
 | HtmlSanitizer, AngleSharp | MIT | Cleaning EPUB HTML |
+| MailKit, MimeKit | MIT | Sending email over SMTP |
 | Bootstrap, Bootstrap Icons | MIT | UI |
 | Cropper.js 1.6.2 | MIT | Cover crop and adjust tool (`wwwroot/lib/cropperjs`) |
 | Chart.js 4.5.1 | MIT | Library at a glance charts (`wwwroot/lib/chartjs`) |

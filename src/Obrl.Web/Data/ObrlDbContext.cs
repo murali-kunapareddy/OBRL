@@ -25,6 +25,7 @@ public class ObrlDbContext(DbContextOptions<ObrlDbContext> options) : IdentityDb
     public DbSet<BookLanguage> BookLanguages => Set<BookLanguage>();
     public DbSet<Publisher> Publishers => Set<Publisher>();
     public DbSet<PublisherTranslation> PublisherTranslations => Set<PublisherTranslation>();
+    public DbSet<EmailDelivery> EmailDeliveries => Set<EmailDelivery>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -202,6 +203,15 @@ public class ObrlDbContext(DbContextOptions<ObrlDbContext> options) : IdentityDb
             e.HasIndex(x => new { x.CommentId, x.UserId }).IsUnique();
             e.HasIndex(x => x.ResolvedAt);
             e.HasOne(x => x.Comment).WithMany(x => x.Reports).HasForeignKey(x => x.CommentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<ApplicationUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<EmailDelivery>(e =>
+        {
+            e.HasKey(x => new { x.Kind, x.Period, x.UserId });
+            e.Property(x => x.Kind).HasMaxLength(20);
+            e.Property(x => x.LastError).HasMaxLength(1000);
+            e.HasIndex(x => x.CreatedAt);
             e.HasOne<ApplicationUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
 

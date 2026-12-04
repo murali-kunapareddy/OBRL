@@ -43,6 +43,10 @@ builder.Services.AddSingleton<Obrl.Web.Services.Email.MailQueue>();
 builder.Services.AddSingleton<Obrl.Web.Services.Email.EmailSettings>();
 builder.Services.AddScoped<Obrl.Web.Services.Email.Notifications>();
 builder.Services.AddHostedService<Obrl.Web.Services.Email.MailWorker>();
+// Daily new books email and weekly / monthly digests, sent at the hour an Admin picks (Admin > Settings).
+builder.Services.AddSingleton<Obrl.Web.Services.Email.UnsubscribeTokens>();
+builder.Services.AddScoped<Obrl.Web.Services.Email.DigestSender>();
+builder.Services.AddHostedService<Obrl.Web.Services.Email.DigestWorker>();
 builder.Services.AddHttpContextAccessor();
 
 // Keys that protect sign-in cookies and 2FA tokens are kept on disk, so they survive restarts. They are not

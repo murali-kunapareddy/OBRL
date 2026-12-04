@@ -1,0 +1,49 @@
+@model NotificationPrefsVm
+@{
+    ViewData["Title"] = L["Email notifications"].Value;
+}
+<h1 class="page-title">@L["Email notifications"]</h1>
+<p class="page-sub">@L["Choose which emails the library sends you. Emails go to {0}.", Model.Email ?? ""]</p>
+
+@if (!Model.EmailConfigured)
+{
+    <div class="alert alert-warning small" style="max-width:720px">@L["The library cannot send email yet because the mail server is not set up. Your choices are saved and apply once it is."]</div>
+}
+
+<form method="post" class="panel p-4" style="max-width:720px">
+    @Html.AntiForgeryToken()
+
+    <div class="form-check form-switch mb-1">
+        <input class="form-check-input" type="checkbox" role="switch" name="NewBooks" value="true" id="pref-new" checked="@Model.NewBooks" />
+        <label class="form-check-label fw-semibold" for="pref-new">@L["New books"]</label>
+    </div>
+    <p class="text-muted small ms-5 mb-1">@L["One email a day, around {0}:00, listing the books added the day before. No email on days without new books.", Model.SendHour]</p>
+    @if (!Model.NewBooksOn) { <p class="small text-warning-emphasis ms-5">@L["An Admin has turned this email off for the whole library for now."]</p> }
+
+    <div class="form-check form-switch mb-1 mt-3">
+        <input class="form-check-input" type="checkbox" role="switch" name="Weekly" value="true" id="pref-weekly" checked="@Model.Weekly" />
+        <label class="form-check-label fw-semibold" for="pref-weekly">@L["Weekly digest"]</label>
+    </div>
+    <p class="text-muted small ms-5 mb-1">@L["Every Monday: the week's new books, your subscriptions and reading, the most read, subscribed and top rated books, and the library in numbers."]</p>
+    @if (!Model.WeeklyOn) { <p class="small text-warning-emphasis ms-5">@L["An Admin has turned this email off for the whole library for now."]</p> }
+
+    <div class="form-check form-switch mb-1 mt-3">
+        <input class="form-check-input" type="checkbox" role="switch" name="Monthly" value="true" id="pref-monthly" checked="@Model.Monthly" />
+        <label class="form-check-label fw-semibold" for="pref-monthly">@L["Monthly digest"]</label>
+    </div>
+    <p class="text-muted small ms-5 mb-1">@L["On the 1st of every month: the same summary for the whole month before."]</p>
+    @if (!Model.MonthlyOn) { <p class="small text-warning-emphasis ms-5">@L["An Admin has turned this email off for the whole library for now."]</p> }
+
+    @if (Model.ShowUploadNotices)
+    {
+        <div class="form-check form-switch mb-1 mt-3">
+            <input class="form-check-input" type="checkbox" role="switch" name="UploadNotices" value="true" id="pref-uploads" checked="@Model.UploadNotices" />
+            <label class="form-check-label fw-semibold" for="pref-uploads">@L["Uploaded books"]</label>
+        </div>
+        <p class="text-muted small ms-5 mb-1">@L["Moderators and Admins: an email every time someone uploads a book, so you can review or publish it."]</p>
+        @if (!Model.UploadsOn) { <p class="small text-warning-emphasis ms-5">@L["An Admin has turned this email off for the whole library for now."]</p> }
+    }
+
+    <p class="text-muted small mt-4 mb-3">@L["Emails about your account, such as a new temporary password, are always sent."]</p>
+    <button type="submit" class="btn btn-primary">@L["Save"]</button>
+</form>

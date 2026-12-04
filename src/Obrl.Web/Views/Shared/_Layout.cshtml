@@ -90,6 +90,7 @@ else
                     <button type="button" class="btn btn-outline-secondary" data-theme-choice="sepia" title="@L["Sepia"]"><i class="bi bi-cup-hot"></i></button>
                     <button type="button" class="btn btn-outline-secondary" data-theme-choice="dark" title="@L["Dark"]"><i class="bi bi-moon-stars"></i></button>
                 </div>
+                <a class="side-link @Active("Notifications")" href="/notifications"><i class="bi bi-envelope"></i> @L["Email notifications"]</a>
                 <a class="side-link @(area == "Identity" ? "active" : "")" href="/Identity/Account/Manage"><i class="bi bi-person-circle"></i> <span class="text-truncate">@User.Identity?.Name</span></a>
                 <form method="post" action="/Identity/Account/Logout?returnUrl=%2F">
                     @Html.AntiForgeryToken()
