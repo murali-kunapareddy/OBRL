@@ -1,0 +1,32 @@
+@model UnsubscribeVm
+@{
+    ViewData["Title"] = L["Unsubscribe"].Value;
+    string What(string? kind) => kind switch
+    {
+        EmailKinds.NewBooks => L["the daily new books email"].Value,
+        EmailKinds.Weekly => L["the weekly digest"].Value,
+        EmailKinds.Monthly => L["the monthly digest"].Value,
+        _ => L["all scheduled emails (new books and digests)"].Value,
+    };
+}
+<h1 class="h4 mb-3">@L["Unsubscribe"]</h1>
+@if (Model.Done)
+{
+    <div class="alert alert-success">@L["Done. {0} will no longer get {1}.", Model.Email ?? "", What(Model.Kind)]</div>
+    <p class="small text-muted">@L["Changed your mind? Sign in and open Email notifications from the menu to choose your emails again."]</p>
+    <a class="btn btn-outline-primary" href="/notifications">@L["Email notifications"]</a>
+}
+else if (Model.Token is null)
+{
+    <div class="alert alert-warning">@L["This unsubscribe link is not valid or has expired. Sign in and open Email notifications from the menu to choose your emails."]</div>
+    <a class="btn btn-outline-primary" href="/notifications">@L["Email notifications"]</a>
+}
+else
+{
+    <p>@L["Stop sending {0} to {1}?", What(Model.Kind), Model.Email ?? ""]</p>
+    <form method="post" action="/notifications/unsubscribe">
+        <input type="hidden" name="token" value="@Model.Token" />
+        <button type="submit" class="btn btn-primary">@L["Unsubscribe"]</button>
+        <a class="btn btn-link" href="/notifications">@L["Choose my emails instead"]</a>
+    </form>
+}

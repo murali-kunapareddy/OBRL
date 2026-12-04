@@ -350,14 +350,19 @@ sudo systemctl restart obrl
 
 Never put this file, the master key or passwords in git or in a chat.
 
-### 6.1 Email (optional, from version 1.1 of 6 November 2026)
+### 6.1 Email
 
-OBRL can send email through any SMTP mail server: the mailbox provider of your domain (Zoho, Google Workspace,
-Microsoft 365, your hosting company), or a sending service such as Brevo, Mailgun or Amazon SES. With email set up:
+Optional. OBRL can send email through any SMTP mail server: the mailbox provider of your domain (Zoho, Google
+Workspace, Microsoft 365, your hosting company), or a sending service such as Brevo, Mailgun or Amazon SES. With email
+set up:
 
+- New members get an email with their temporary password, a sign-in link and step-by-step setup instructions. At
+  first sign-in they choose their own password, then set up an authenticator app or a passkey. The same email goes out
+  when an Admin sets a new temporary password.
 - Moderators and Admins get an email when a book is uploaded.
-- New members get an email with their temporary password and a sign-in link. At first sign-in they choose their own
-  password, then set up an authenticator app or a passkey. The same email goes out when an Admin sets a new temporary password.
+- From version 1.4: members get a **daily new books email** (only on days when books were added), a **weekly digest**
+  (Mondays) and, if they turn it on, a **monthly digest** (the 1st). Each member chooses on the **Email notifications**
+  page in the menu, and every scheduled email has an unsubscribe link.
 
 Without these lines nothing is emailed and everything else works as before: the Admin hands over the temporary
 password, and the member still has to change it at first sign-in.
@@ -376,6 +381,7 @@ Add these lines with your values (Ctrl+O, Enter, Ctrl+X to save):
 
 ```
 Obrl__PublicUrl=https://books.example.com
+Obrl__TimeZone=Asia/Kolkata
 Obrl__Email__Host=smtp.example.com
 Obrl__Email__Port=587
 Obrl__Email__Username=library@example.com
@@ -392,14 +398,17 @@ sudo systemctl restart obrl
 
 | Line | Meaning |
 | --- | --- |
-| `Obrl__PublicUrl` | The address members open. Links in emails start with it. |
+| `Obrl__PublicUrl` | The address members open. Links in emails start with it. **Required for the scheduled emails** (new books and digests): without it they are not sent. |
+| `Obrl__TimeZone` | Your time zone, so "yesterday", "last week" and the send hour match your clock. `Asia/Kolkata` for India; `timedatectl list-timezones` lists them all. Leave it out to use the VM's time zone (often UTC). |
 | `Obrl__Email__Host` / `Port` | The SMTP server. Port 587 (STARTTLS) works with almost every provider; 465 is SSL. |
 | `Obrl__Email__Security` | Leave it out (Auto: SSL on 465, STARTTLS otherwise). `None` only for a mail relay on the same VM. |
 | `Obrl__Email__Username` / `Password` | Sign-in for the SMTP server. Leave both out for a relay that needs none. |
 | `Obrl__Email__FromAddress` / `FromName` | Sender address and the name shown in the inbox. |
 
 Check it: sign in as Admin, open **Admin > Settings**, and press **Send me a test email** in the Email box.
-The same box turns the two kinds of email on and off. If the test fails, the message on the page says why; the usual
+The same box turns each kind of email on and off, sets the hour the scheduled emails go out (07:00 unless you pick
+another), and has **preview** buttons that send you the new books email, the weekly digest and the monthly digest as
+they would look now. Nothing is sent to members by a preview. If the test fails, the message on the page says why; the usual
 causes are a wrong password, a sender address the provider does not accept, or the VM's outgoing port being blocked
 (some cloud providers block 25 and sometimes 587: ask them, or use 465 or 2525 if your provider offers it). The log
 has the details: `sudo journalctl -u obrl -n 50`.
@@ -891,6 +900,8 @@ The footer of every page shows the version; click it to see what changed.
 
 - **New settings:** the version history (footer) says when a version needs a new line in `/etc/obrl/obrl.env`.
   Version 1.1 of 6 November 2026 adds the optional email settings: see step 6.1.
+  Version 1.4 of 4 December 2026 adds the scheduled emails, which need `Obrl__PublicUrl` and, ideally,
+  `Obrl__TimeZone` (step 6.1). The update adds the `EmailDeliveries` table and the members' email choices by itself.
 - **A particular version or branch:** `sudo bash deploy/update.sh v1.2` (a tag) or `sudo bash deploy/update.sh some-branch`.
 - **Go back if something is wrong:** `sudo bash deploy/update.sh --rollback`. This puts the previous app back. If the
   new version changed the database and the old one then fails to start, restore the `obrl-before-update-*` dump
@@ -926,6 +937,7 @@ The HTTPS certificate renews itself; `sudo certbot renew --dry-run` checks that 
 | **400 Bad Request** or "Invalid hostname" | `AllowedHosts` in `/etc/obrl/obrl.env` must be exactly the address you open. |
 | Browser warns the site is not secure | The certificate is missing: see the end of step 5. |
 | OBRL inactive after a restart, with remote storage | The share did not mount: `findmnt /mnt/obrl-library`, then `sudo mount -v /mnt/obrl-library` shows the error. Is the storage server up? For Option A, `ping 10.66.0.1`. |
+| No new books email or digest arrives | Admin > Settings must say the mail server is set and show no warning about `Obrl:PublicUrl`; the email must be on there and on the member's Email notifications page. The new books email only goes out on days after books were added (published and ready). `sudo journalctl -u obrl \| grep -i email` shows each run. |
 | `Permission denied` in the log under `/mnt/obrl-library` | Owner numbers do not match `id obrl` (see 9.3). |
 | Passkey sign-in fails | `Obrl__PasskeyServerDomain` must be exactly `books.example.com`. |
 | Word uploads stay "processing" or fail | `soffice --version` should print a version; look for "LibreOffice" in the app log. |

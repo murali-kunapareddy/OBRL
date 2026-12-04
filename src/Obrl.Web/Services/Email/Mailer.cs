@@ -6,8 +6,11 @@ using MimeKit;
 
 namespace Obrl.Web.Services.Email;
 
-/// <summary>One email, ready to send: a plain-text body and the same text as simple HTML.</summary>
-public sealed record OutgoingMail(string To, string? ToName, string Subject, string Text, string Html);
+/// <summary>
+/// One email, ready to send: a plain-text body and the same text as simple HTML. <paramref name="UnsubscribeUrl"/>
+/// adds the List-Unsubscribe headers, so mail apps show their own one-click unsubscribe button.
+/// </summary>
+public sealed record OutgoingMail(string To, string? ToName, string Subject, string Text, string Html, string? UnsubscribeUrl = null);
 
 /// <summary>Sends email through the SMTP server in <see cref="ObrlOptions.Email"/>, with MailKit.</summary>
 public class Mailer(IOptionsMonitor<ObrlOptions> options, ILogger<Mailer> logger)
@@ -27,6 +30,12 @@ public class Mailer(IOptionsMonitor<ObrlOptions> options, ILogger<Mailer> logger
         message.To.Add(new MailboxAddress(mail.ToName ?? "", mail.To));
         message.Subject = mail.Subject;
         message.Body = new BodyBuilder { TextBody = mail.Text, HtmlBody = mail.Html }.ToMessageBody();
+        if (!string.IsNullOrWhiteSpace(mail.UnsubscribeUrl))
+        {
+            // RFC 8058 one-click unsubscribe: the mail app POSTs to the link, without opening a page.
+            message.Headers.Add("List-Unsubscribe", $"<{mail.UnsubscribeUrl}>");
+            message.Headers.Add("List-Unsubscribe-Post", "List-Unsubscribe=One-Click");
+        }
 
         using var client = new SmtpClient { Timeout = Math.Max(5, s.TimeoutSeconds) * 1000 };
         await client.ConnectAsync(s.Host, s.Port, SecurityFor(s), ct);

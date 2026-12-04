@@ -374,7 +374,8 @@ public sealed class DisclaimerVm
 public sealed record SettingsVm(int IdleMinutes, int LoanDays, int MaxBooks, EmailStatusVm Email);
 
 /// <summary>The Email part of Admin &gt; Settings.</summary>
-public sealed record EmailStatusVm(bool Configured, string? Server, string? From, bool NotifyUploads, bool WelcomeUsers);
+public sealed record EmailStatusVm(bool Configured, string? Server, string? From, bool NotifyUploads, bool WelcomeUsers,
+    bool NewBooks, bool Weekly, bool Monthly, int SendHour, bool HasPublicUrl, string TimeZone);
 
 /// <summary>Admin &gt; Book lists: the languages and publishers uploaders pick from.</summary>
 public sealed class BookListsVm
@@ -456,3 +457,19 @@ public sealed class BulkUploadVm
 
 /// <summary>What happened to one file of a bulk upload. The page's script shows these as each file finishes.</summary>
 public sealed record BulkFileResult(string FileName, bool Ok, string? Error, Guid? BookId = null, string? Title = null);
+
+/// <summary>The Email notifications page: what the member chose, and what the library sends at all.</summary>
+public sealed record NotificationPrefsVm(
+    bool NewBooks, bool Weekly, bool Monthly, bool UploadNotices, bool ShowUploadNotices, bool EmailConfigured,
+    bool NewBooksOn, bool WeeklyOn, bool MonthlyOn, bool UploadsOn, int SendHour, string? Email);
+
+public sealed class NotificationPrefsInput
+{
+    public bool NewBooks { get; set; }
+    public bool Weekly { get; set; }
+    public bool Monthly { get; set; }
+    public bool UploadNotices { get; set; }
+}
+
+/// <summary>The unsubscribe page. <see cref="Token"/> is null when the link is not valid (or once done).</summary>
+public sealed record UnsubscribeVm(string? Token, string? Kind, string? Email, bool Done);

@@ -2234,4 +2234,274 @@
   <data name="Publish or unpublish many books at once from All books, and see every draft under Drafts." xml:space="preserve">
     <value>అన్ని పుస్తకాలు పేజీ నుండి ఒకేసారి చాలా పుస్తకాలను ప్రచురించండి లేదా ప్రచురణ రద్దు చేయండి, అన్ని డ్రాఫ్ట్‌లను డ్రాఫ్ట్‌లు కింద చూడండి.</value>
   </data>
+  <data name="Your email choices are saved." xml:space="preserve">
+    <value>మీ ఇమెయిల్ ఎంపికలు సేవ్ అయ్యాయి.</value>
+  </data>
+  <data name="A preview was sent to {0}. Check the inbox (and the spam folder)." xml:space="preserve">
+    <value>ప్రివ్యూ {0}కి పంపబడింది. ఇన్‌బాక్స్‌ను (స్పామ్ ఫోల్డర్‌ను కూడా) చూడండి.</value>
+  </data>
+  <data name="The preview could not be sent: {0}" xml:space="preserve">
+    <value>ప్రివ్యూ పంపడం సాధ్యం కాలేదు: {0}</value>
+  </data>
+  <data name="Scheduled emails" xml:space="preserve">
+    <value>షెడ్యూల్ చేసిన ఇమెయిల్‌లు</value>
+  </data>
+  <data name="Members choose which of these they want on their Email notifications page. New members get the new books email and the weekly digest; the monthly digest is theirs to turn on. Turning one off here stops it for everyone." xml:space="preserve">
+    <value>సభ్యులు తమ ఇమెయిల్ నోటిఫికేషన్‌ల పేజీలో వీటిలో ఏవి కావాలో ఎంచుకుంటారు. కొత్త సభ్యులకు కొత్త పుస్తకాల ఇమెయిల్, వారపు సారాంశం వస్తాయి; నెలవారీ సారాంశాన్ని వారే ఆన్ చేసుకోవాలి. ఇక్కడ ఒకదాన్ని ఆఫ్ చేస్తే అందరికీ ఆగిపోతుంది.</value>
+  </data>
+  <data name="Scheduled emails are not sent until Obrl:PublicUrl (the address members open the library at, such as https://books.example.org) is set on the server, because their links must point to the library." xml:space="preserve">
+    <value>సర్వర్‌లో Obrl:PublicUrl (సభ్యులు గ్రంథాలయాన్ని తెరిచే చిరునామా, ఉదా. https://books.example.org) సెట్ చేసే వరకు షెడ్యూల్ చేసిన ఇమెయిల్‌లు పంపబడవు, ఎందుకంటే వాటిలోని లింక్‌లు గ్రంథాలయానికి వెళ్లాలి.</value>
+  </data>
+  <data name="Daily new books email (only on days when books were added)" xml:space="preserve">
+    <value>రోజువారీ కొత్త పుస్తకాల ఇమెయిల్ (పుస్తకాలు చేర్చిన రోజుల్లో మాత్రమే)</value>
+  </data>
+  <data name="Weekly digest (Mondays, for the week before)" xml:space="preserve">
+    <value>వారపు సారాంశం (సోమవారాల్లో, ముందటి వారానికి)</value>
+  </data>
+  <data name="Monthly digest (the 1st, for the month before)" xml:space="preserve">
+    <value>నెలవారీ సారాంశం (1వ తేదీన, ముందటి నెలకు)</value>
+  </data>
+  <data name="Send at" xml:space="preserve">
+    <value>పంపే సమయం</value>
+  </data>
+  <data name="Time zone: {0}" xml:space="preserve">
+    <value>టైమ్ జోన్: {0}</value>
+  </data>
+  <data name="Send yourself a preview, with the books and figures up to now:" xml:space="preserve">
+    <value>ఇప్పటి వరకు ఉన్న పుస్తకాలు, గణాంకాలతో మీకు మీరే ప్రివ్యూ పంపుకోండి:</value>
+  </data>
+  <data name="New books email" xml:space="preserve">
+    <value>కొత్త పుస్తకాల ఇమెయిల్</value>
+  </data>
+  <data name="Weekly digest" xml:space="preserve">
+    <value>వారపు సారాంశం</value>
+  </data>
+  <data name="Monthly digest" xml:space="preserve">
+    <value>నెలవారీ సారాంశం</value>
+  </data>
+  <data name="Email notifications" xml:space="preserve">
+    <value>ఇమెయిల్ నోటిఫికేషన్‌లు</value>
+  </data>
+  <data name="Choose which emails the library sends you. Emails go to {0}." xml:space="preserve">
+    <value>గ్రంథాలయం మీకు ఏ ఇమెయిల్‌లు పంపాలో ఎంచుకోండి. ఇమెయిల్‌లు {0}కి వెళ్తాయి.</value>
+  </data>
+  <data name="The library cannot send email yet because the mail server is not set up. Your choices are saved and apply once it is." xml:space="preserve">
+    <value>మెయిల్ సర్వర్ ఇంకా సెటప్ కాలేదు కాబట్టి గ్రంథాలయం ఇప్పుడే ఇమెయిల్ పంపలేదు. మీ ఎంపికలు సేవ్ అవుతాయి, సెటప్ అయిన తర్వాత వర్తిస్తాయి.</value>
+  </data>
+  <data name="New books" xml:space="preserve">
+    <value>కొత్త పుస్తకాలు</value>
+  </data>
+  <data name="One email a day, around {0}:00, listing the books added the day before. No email on days without new books." xml:space="preserve">
+    <value>రోజుకు ఒక ఇమెయిల్, సుమారు {0}:00కి, ముందటి రోజు చేర్చిన పుస్తకాల జాబితాతో. కొత్త పుస్తకాలు లేని రోజుల్లో ఇమెయిల్ రాదు.</value>
+  </data>
+  <data name="An Admin has turned this email off for the whole library for now." xml:space="preserve">
+    <value>ప్రస్తుతానికి అడ్మిన్ ఈ ఇమెయిల్‌ను గ్రంథాలయం మొత్తానికి ఆఫ్ చేశారు.</value>
+  </data>
+  <data name="Every Monday: the week's new books, your subscriptions and reading, the most read, subscribed and top rated books, and the library in numbers." xml:space="preserve">
+    <value>ప్రతి సోమవారం: వారంలో వచ్చిన కొత్త పుస్తకాలు, మీ సబ్‌స్క్రిప్షన్‌లు, చదువుతున్నవి, ఎక్కువగా చదివిన, సబ్‌స్క్రైబ్ చేసిన, అత్యధిక రేటింగ్ పొందిన పుస్తకాలు, గ్రంథాలయం అంకెల్లో.</value>
+  </data>
+  <data name="On the 1st of every month: the same summary for the whole month before." xml:space="preserve">
+    <value>ప్రతి నెల 1వ తేదీన: ముందటి నెల మొత్తానికి అదే సారాంశం.</value>
+  </data>
+  <data name="Uploaded books" xml:space="preserve">
+    <value>అప్‌లోడ్ చేసిన పుస్తకాలు</value>
+  </data>
+  <data name="Moderators and Admins: an email every time someone uploads a book, so you can review or publish it." xml:space="preserve">
+    <value>మోడరేటర్లు, అడ్మిన్‌లు: ఎవరైనా పుస్తకాన్ని అప్‌లోడ్ చేసిన ప్రతిసారీ ఒక ఇమెయిల్, మీరు దాన్ని సమీక్షించడానికి లేదా ప్రచురించడానికి.</value>
+  </data>
+  <data name="Emails about your account, such as a new temporary password, are always sent." xml:space="preserve">
+    <value>కొత్త తాత్కాలిక పాస్‌వర్డ్ వంటి మీ ఖాతా గురించిన ఇమెయిల్‌లు ఎల్లప్పుడూ పంపబడతాయి.</value>
+  </data>
+  <data name="Unsubscribe" xml:space="preserve">
+    <value>అన్‌సబ్‌స్క్రైబ్</value>
+  </data>
+  <data name="the daily new books email" xml:space="preserve">
+    <value>రోజువారీ కొత్త పుస్తకాల ఇమెయిల్</value>
+  </data>
+  <data name="the weekly digest" xml:space="preserve">
+    <value>వారపు సారాంశం</value>
+  </data>
+  <data name="the monthly digest" xml:space="preserve">
+    <value>నెలవారీ సారాంశం</value>
+  </data>
+  <data name="all scheduled emails (new books and digests)" xml:space="preserve">
+    <value>అన్ని షెడ్యూల్ చేసిన ఇమెయిల్‌లు (కొత్త పుస్తకాలు, సారాంశాలు)</value>
+  </data>
+  <data name="Done. {0} will no longer get {1}." xml:space="preserve">
+    <value>పూర్తయింది. {0}కి ఇకపై {1} రాదు.</value>
+  </data>
+  <data name="Changed your mind? Sign in and open Email notifications from the menu to choose your emails again." xml:space="preserve">
+    <value>మనసు మార్చుకున్నారా? సైన్ ఇన్ చేసి, మెనూ నుండి ఇమెయిల్ నోటిఫికేషన్‌లు తెరిచి మీ ఇమెయిల్‌లను మళ్లీ ఎంచుకోండి.</value>
+  </data>
+  <data name="This unsubscribe link is not valid or has expired. Sign in and open Email notifications from the menu to choose your emails." xml:space="preserve">
+    <value>ఈ అన్‌సబ్‌స్క్రైబ్ లింక్ చెల్లదు లేదా గడువు ముగిసింది. సైన్ ఇన్ చేసి, మెనూ నుండి ఇమెయిల్ నోటిఫికేషన్‌లు తెరిచి మీ ఇమెయిల్‌లను ఎంచుకోండి.</value>
+  </data>
+  <data name="Stop sending {0} to {1}?" xml:space="preserve">
+    <value>{1}కి {0} పంపడం ఆపాలా?</value>
+  </data>
+  <data name="Choose my emails instead" xml:space="preserve">
+    <value>బదులుగా నా ఇమెయిల్‌లను ఎంచుకుంటాను</value>
+  </data>
+  <data name="Your account has no email address." xml:space="preserve">
+    <value>మీ ఖాతాకు ఇమెయిల్ చిరునామా లేదు.</value>
+  </data>
+  <data name="Preview: this is the email as it would look now. It was sent to you only." xml:space="preserve">
+    <value>ప్రివ్యూ: ఇప్పుడు ఈ ఇమెయిల్ ఇలా కనిపిస్తుంది. ఇది మీకు మాత్రమే పంపబడింది.</value>
+  </data>
+  <data name="New in the library: {0}" xml:space="preserve">
+    <value>గ్రంథాలయంలో కొత్తగా: {0}</value>
+  </data>
+  <data name="{0} new books in the library" xml:space="preserve">
+    <value>గ్రంథాలయంలో {0} కొత్త పుస్తకాలు</value>
+  </data>
+  <data name="You get this email because you asked for an email on days when books are added to the library." xml:space="preserve">
+    <value>గ్రంథాలయంలో పుస్తకాలు చేర్చిన రోజుల్లో ఇమెయిల్ కావాలని మీరు కోరినందున ఈ ఇమెయిల్ వచ్చింది.</value>
+  </data>
+  <data name="No books were added in this period, so this email would not be sent." xml:space="preserve">
+    <value>ఈ వ్యవధిలో పుస్తకాలు ఏవీ చేర్చలేదు, కాబట్టి ఈ ఇమెయిల్ పంపబడదు.</value>
+  </data>
+  <data name="These books were added to the library on {0}:" xml:space="preserve">
+    <value>{0}న గ్రంథాలయంలో ఈ పుస్తకాలు చేర్చబడ్డాయి:</value>
+  </data>
+  <data name="These books were added to the library from {0} to {1}:" xml:space="preserve">
+    <value>{0} నుండి {1} వరకు గ్రంథాలయంలో ఈ పుస్తకాలు చేర్చబడ్డాయి:</value>
+  </data>
+  <data name="And {0} more." xml:space="preserve">
+    <value>ఇంకా {0}.</value>
+  </data>
+  <data name="Your weekly library digest: {0}" xml:space="preserve">
+    <value>మీ వారపు గ్రంథాలయ సారాంశం: {0}</value>
+  </data>
+  <data name="Your monthly library digest: {0}" xml:space="preserve">
+    <value>మీ నెలవారీ గ్రంథాలయ సారాంశం: {0}</value>
+  </data>
+  <data name="You get this email because you chose the weekly digest." xml:space="preserve">
+    <value>మీరు వారపు సారాంశాన్ని ఎంచుకున్నందున ఈ ఇమెయిల్ వచ్చింది.</value>
+  </data>
+  <data name="You get this email because you chose the monthly digest." xml:space="preserve">
+    <value>మీరు నెలవారీ సారాంశాన్ని ఎంచుకున్నందున ఈ ఇమెయిల్ వచ్చింది.</value>
+  </data>
+  <data name="Here is what happened in the library from {0} to {1}." xml:space="preserve">
+    <value>{0} నుండి {1} వరకు గ్రంథాలయంలో జరిగింది ఇది.</value>
+  </data>
+  <data name="No new books in this period." xml:space="preserve">
+    <value>ఈ వ్యవధిలో కొత్త పుస్తకాలు లేవు.</value>
+  </data>
+  <data name="1 new book." xml:space="preserve">
+    <value>1 కొత్త పుస్తకం.</value>
+  </data>
+  <data name="{0} new books." xml:space="preserve">
+    <value>{0} కొత్త పుస్తకాలు.</value>
+  </data>
+  <data name="In the categories you follow:" xml:space="preserve">
+    <value>మీరు అనుసరించే వర్గాల్లో:</value>
+  </data>
+  <data name="Other new books:" xml:space="preserve">
+    <value>ఇతర కొత్త పుస్తకాలు:</value>
+  </data>
+  <data name="Your reading" xml:space="preserve">
+    <value>మీ పఠనం</value>
+  </data>
+  <data name="Subscribed books" xml:space="preserve">
+    <value>సబ్‌స్క్రైబ్ చేసిన పుస్తకాలు</value>
+  </data>
+  <data name="Reading now" xml:space="preserve">
+    <value>ఇప్పుడు చదువుతున్నవి</value>
+  </data>
+  <data name="Finished" xml:space="preserve">
+    <value>పూర్తయినవి</value>
+  </data>
+  <data name="Books opened" xml:space="preserve">
+    <value>తెరిచిన పుస్తకాలు</value>
+  </data>
+  <data name="Continue reading:" xml:space="preserve">
+    <value>చదవడం కొనసాగించండి:</value>
+  </data>
+  <data name="{0}% read" xml:space="preserve">
+    <value>{0}% చదివారు</value>
+  </data>
+  <data name="Finished in this period:" xml:space="preserve">
+    <value>ఈ వ్యవధిలో పూర్తి చేసినవి:</value>
+  </data>
+  <data name="Your subscriptions:" xml:space="preserve">
+    <value>మీ సబ్‌స్క్రిప్షన్‌లు:</value>
+  </data>
+  <data name="until {0}" xml:space="preserve">
+    <value>{0} వరకు</value>
+  </data>
+  <data name="You have no subscribed books at the moment. Find one in the library and subscribe to read it." xml:space="preserve">
+    <value>ప్రస్తుతం మీకు సబ్‌స్క్రైబ్ చేసిన పుస్తకాలు లేవు. గ్రంథాలయంలో ఒక పుస్తకాన్ని కనుగొని, చదవడానికి సబ్‌స్క్రైబ్ చేయండి.</value>
+  </data>
+  <data name="Most subscribed" xml:space="preserve">
+    <value>ఎక్కువగా సబ్‌స్క్రైబ్ చేసినవి</value>
+  </data>
+  <data name="1 new subscription" xml:space="preserve">
+    <value>1 కొత్త సబ్‌స్క్రిప్షన్</value>
+  </data>
+  <data name="{0} new subscriptions" xml:space="preserve">
+    <value>{0} కొత్త సబ్‌స్క్రిప్షన్‌లు</value>
+  </data>
+  <data name="The library in numbers" xml:space="preserve">
+    <value>గ్రంథాలయం అంకెల్లో</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>రచయితలు</value>
+  </data>
+  <data name="Choose your emails" xml:space="preserve">
+    <value>మీ ఇమెయిల్‌లను ఎంచుకోండి</value>
+  </data>
+  <data name="Unsubscribe from this email" xml:space="preserve">
+    <value>ఈ ఇమెయిల్ నుండి అన్‌సబ్‌స్క్రైబ్ చేయండి</value>
+  </data>
+  <data name="You get this email because you are a Moderator or Admin. Turn it off on your Email notifications page: {0}" xml:space="preserve">
+    <value>మీరు మోడరేటర్ లేదా అడ్మిన్ కాబట్టి ఈ ఇమెయిల్ వచ్చింది. మీ ఇమెయిల్ నోటిఫికేషన్‌ల పేజీలో దీన్ని ఆఫ్ చేయవచ్చు: {0}</value>
+  </data>
+  <data name="Open the sign-in page with the button above and sign in with your email and the temporary password. Copy the password exactly: it is case-sensitive." xml:space="preserve">
+    <value>పై బటన్‌తో సైన్ ఇన్ పేజీని తెరిచి, మీ ఇమెయిల్, తాత్కాలిక పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి. పాస్‌వర్డ్‌ను సరిగ్గా అలాగే కాపీ చేయండి: పెద్ద, చిన్న అక్షరాలు వేరుగా పరిగణించబడతాయి.</value>
+  </data>
+  <data name="Choose your own password: at least 12 characters. A short sentence is easy to remember and hard to guess. The temporary password stops working once you have changed it." xml:space="preserve">
+    <value>మీ సొంత పాస్‌వర్డ్ ఎంచుకోండి: కనీసం 12 అక్షరాలు. చిన్న వాక్యం గుర్తుంచుకోవడానికి సులభం, ఊహించడానికి కష్టం. మీరు మార్చిన తర్వాత తాత్కాలిక పాస్‌వర్డ్ పనిచేయదు.</value>
+  </data>
+  <data name="Set up a strong sign-in: scan the QR code with an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Authy or similar) and type the 6-digit code, or add a passkey (fingerprint, face or device PIN) instead. Keep the recovery codes somewhere safe." xml:space="preserve">
+    <value>బలమైన సైన్ ఇన్ సెటప్ చేయండి: మీ ఫోన్‌లోని ఆథెంటికేటర్ యాప్‌తో (Google Authenticator, Microsoft Authenticator, Authy లేదా అలాంటివి) QR కోడ్‌ను స్కాన్ చేసి 6 అంకెల కోడ్ టైప్ చేయండి, లేదా బదులుగా పాస్‌కీ (వేలిముద్ర, ముఖం లేదా పరికర PIN) జోడించండి. రికవరీ కోడ్‌లను సురక్షితంగా ఉంచండి.</value>
+  </data>
+  <data name="Read and accept the library's terms." xml:space="preserve">
+    <value>గ్రంథాలయ నిబంధనలను చదివి అంగీకరించండి.</value>
+  </data>
+  <data name="You are in. Browse the library, subscribe to a book to read it, and pick your language and theme from the menu." xml:space="preserve">
+    <value>మీరు లోపలికి వచ్చారు. గ్రంథాలయాన్ని చూడండి, చదవడానికి పుస్తకానికి సబ్‌స్క్రైబ్ చేయండి, మెనూ నుండి మీ భాష, థీమ్ ఎంచుకోండి.</value>
+  </data>
+  <data name="What to do now" xml:space="preserve">
+    <value>ఇప్పుడు ఏం చేయాలి</value>
+  </data>
+  <data name="How to set up your account" xml:space="preserve">
+    <value>మీ ఖాతాను ఎలా సెటప్ చేయాలి</value>
+  </data>
+  <data name="Choose which emails you get from the library (new books, weekly and monthly digests) on the Email notifications page once you are signed in: {0}" xml:space="preserve">
+    <value>సైన్ ఇన్ అయిన తర్వాత, గ్రంథాలయం నుండి మీకు ఏ ఇమెయిల్‌లు (కొత్త పుస్తకాలు, వారపు, నెలవారీ సారాంశాలు) రావాలో ఇమెయిల్ నోటిఫికేషన్‌ల పేజీలో ఎంచుకోండి: {0}</value>
+  </data>
+  <data name="Email digests and your email choices" xml:space="preserve">
+    <value>ఇమెయిల్ సారాంశాలు, మీ ఇమెయిల్ ఎంపికలు</value>
+  </data>
+  <data name="A daily email lists the books added to the library the day before. It only goes out on days when books were added." xml:space="preserve">
+    <value>ముందటి రోజు గ్రంథాలయంలో చేర్చిన పుస్తకాల జాబితాతో రోజువారీ ఇమెయిల్. పుస్తకాలు చేర్చిన రోజుల్లో మాత్రమే వస్తుంది.</value>
+  </data>
+  <data name="A weekly digest (Mondays) and a monthly digest (the 1st): new books, your subscriptions, reading and finished books, the most read, most subscribed and top rated books, and the library in numbers." xml:space="preserve">
+    <value>వారపు సారాంశం (సోమవారాల్లో), నెలవారీ సారాంశం (1వ తేదీన): కొత్త పుస్తకాలు, మీ సబ్‌స్క్రిప్షన్‌లు, చదువుతున్న, పూర్తి చేసిన పుస్తకాలు, ఎక్కువగా చదివిన, ఎక్కువగా సబ్‌స్క్రైబ్ చేసిన, అత్యధిక రేటింగ్ పొందిన పుస్తకాలు, గ్రంథాలయం అంకెల్లో.</value>
+  </data>
+  <data name="Choose the emails you want on the new Email notifications page in the menu. Every scheduled email has an unsubscribe link." xml:space="preserve">
+    <value>మెనూలోని కొత్త ఇమెయిల్ నోటిఫికేషన్‌ల పేజీలో మీకు కావలసిన ఇమెయిల్‌లను ఎంచుకోండి. ప్రతి షెడ్యూల్ చేసిన ఇమెయిల్‌లో అన్‌సబ్‌స్క్రైబ్ లింక్ ఉంటుంది.</value>
+  </data>
+  <data name="Admins turn each scheduled email on or off for the whole library, pick the hour they go out, and can send themselves a preview, under Admin &gt; Settings." xml:space="preserve">
+    <value>అడ్మిన్ &gt; సెట్టింగ్‌లలో అడ్మిన్‌లు ప్రతి షెడ్యూల్ చేసిన ఇమెయిల్‌ను గ్రంథాలయం మొత్తానికి ఆన్ లేదా ఆఫ్ చేయవచ్చు, అవి వెళ్లే సమయాన్ని ఎంచుకోవచ్చు, తమకు తామే ప్రివ్యూ పంపుకోవచ్చు.</value>
+  </data>
+  <data name="The welcome email for new members has step-by-step instructions for setting up the account." xml:space="preserve">
+    <value>కొత్త సభ్యులకు వచ్చే స్వాగత ఇమెయిల్‌లో ఖాతా సెటప్ కోసం దశలవారీ సూచనలు ఉన్నాయి.</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>సభ్యులు</value>
+  </data>
+  <data name="Read in this period" xml:space="preserve">
+    <value>ఈ వ్యవధిలో చదివినవారు</value>
+  </data>
 </root>

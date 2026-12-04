@@ -39,6 +39,7 @@ public static class SessionRules
         "/Language",
         "/terms",
         "/versions",
+        "/notifications/unsubscribe",
     ];
 
     /// <summary>Paths a user may visit while 2FA setup or disclaimer acceptance is still pending.</summary>
@@ -55,6 +56,7 @@ public static class SessionRules
         "/Language",
         "/terms",
         "/versions",
+        "/notifications/unsubscribe",
     ];
 
     /// <summary>Called by the cookie handler whenever a session cookie is issued (sign-in or refresh).</summary>

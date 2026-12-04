@@ -247,6 +247,18 @@ namespace Obrl.Web.Data.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("EmailMonthlyDigest")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EmailNewBooks")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EmailUploadNotices")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("EmailWeeklyDigest")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Language")
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
@@ -794,6 +806,43 @@ namespace Obrl.Web.Data.Migrations
                     b.ToTable("Disclaimers");
                 });
 
+            modelBuilder.Entity("Obrl.Web.Domain.EmailDelivery", b =>
+                {
+                    b.Property<string>("Kind")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateOnly>("Period")
+                        .HasColumnType("date");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("LastAttemptAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("LastError")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTimeOffset?>("SentAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Kind", "Period", "UserId");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("EmailDeliveries");
+                });
+
             modelBuilder.Entity("Obrl.Web.Domain.Publisher", b =>
                 {
                     b.Property<int>("Id")
@@ -1247,6 +1296,15 @@ namespace Obrl.Web.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Comment");
+                });
+
+            modelBuilder.Entity("Obrl.Web.Domain.EmailDelivery", b =>
+                {
+                    b.HasOne("Obrl.Web.Domain.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Obrl.Web.Domain.PublisherTranslation", b =>

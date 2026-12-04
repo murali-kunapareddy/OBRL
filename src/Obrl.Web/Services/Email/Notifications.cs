@@ -27,6 +27,7 @@ public sealed class Notifications(
     ILogger<Notifications> logger)
 {
     public const string LoginPath = "/Identity/Account/Login?reason=welcome";
+    public const string NotificationsPath = "/notifications";
 
     public bool CanWelcomeUsers => mailer.IsConfigured && settings.WelcomeUsers;
 
@@ -45,7 +46,7 @@ public sealed class Notifications(
                                 join ur in db.UserRoles on u.Id equals ur.UserId
                                 join r in db.Roles on ur.RoleId equals r.Id
                                 where (r.Name == Roles.Moderator || r.Name == Roles.Admin)
-                                      && u.Id != uploaderId && u.Email != null
+                                      && u.Id != uploaderId && u.Email != null && u.EmailUploadNotices
                                       && (u.LockoutEnd == null || u.LockoutEnd < now)
                                 select new { u.Email, u.DisplayName, u.Language }).Distinct().ToListAsync(ct);
         var link = book.IsApproved ? Link($"/books/{book.Id}") : Link("/moderation");
@@ -63,7 +64,7 @@ public sealed class Notifications(
                         ? L["It is in the library already, and readers see it once it is prepared."].Value
                         : L["Readers will see it once a Moderator approves it in the review queue."].Value)
                     .Button(book.IsApproved ? L["Open the book"].Value : L["Open the review queue"].Value, link)
-                    .Small(L["You get this email because you are a Moderator or Admin. Admins can turn these emails off under Admin > Settings."].Value);
+                    .Small(L["You get this email because you are a Moderator or Admin. Turn it off on your Email notifications page: {0}", Link(NotificationsPath)].Value);
                 queue.Enqueue(body.ToMail(r.Email!, r.DisplayName, subject));
             }
         }
@@ -80,6 +81,14 @@ public sealed class Notifications(
         using (UseLanguage(user.Language, CultureInfo.CurrentUICulture.Name))
         {
             var subject = isReset ? L["Your new temporary password"].Value : L["Your library account is ready"].Value;
+            string[] setupSteps =
+            [
+                L["Open the sign-in page with the button above and sign in with your email and the temporary password. Copy the password exactly: it is case-sensitive."].Value,
+                L["Choose your own password: at least 12 characters. A short sentence is easy to remember and hard to guess. The temporary password stops working once you have changed it."].Value,
+                L["Set up a strong sign-in: scan the QR code with an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Authy or similar) and type the 6-digit code, or add a passkey (fingerprint, face or device PIN) instead. Keep the recovery codes somewhere safe."].Value,
+                L["Read and accept the library's terms."].Value,
+                L["You are in. Browse the library, subscribe to a book to read it, and pick your language and theme from the menu."].Value,
+            ];
             mail = new MailBody()
                 .Paragraph(L["Hello {0},", user.DisplayName].Value)
                 .Paragraph(isReset
@@ -88,7 +97,9 @@ public sealed class Notifications(
                 .Field(L["Email"].Value, user.Email!)
                 .Field(L["Temporary password"].Value, temporaryPassword, monospace: true)
                 .Button(L["Sign in"].Value, Link(LoginPath))
-                .Paragraph(L["After signing in you choose your own password, then set up an authenticator app or a passkey. The temporary password stops working once you have changed it."].Value)
+                .Heading(isReset ? L["What to do now"].Value : L["How to set up your account"].Value)
+                .Steps(isReset ? setupSteps.Take(2) : setupSteps)
+                .Paragraph(L["Choose which emails you get from the library (new books, weekly and monthly digests) on the Email notifications page once you are signed in: {0}", Link(NotificationsPath)].Value)
                 .Small(L["If you did not expect this email, you can ignore it."].Value)
                 .ToMail(user.Email!, user.DisplayName, subject);
         }
@@ -145,8 +156,8 @@ public sealed class Notifications(
     }
 
     /// <summary>Writes the email in the member's language: their account's choice, else <paramref name="fallback"/>.</summary>
-    private static CultureScope UseLanguage(string? code, string fallback) =>
-        new(Languages.IsSupported(code) ? code! : Languages.IsSupported(fallback) ? fallback : Languages.Default);
+    public static IDisposable UseLanguage(string? code, string fallback) =>
+        new CultureScope(Languages.IsSupported(code) ? code! : Languages.IsSupported(fallback) ? fallback : Languages.Default);
 
     private sealed class CultureScope : IDisposable
     {
@@ -173,6 +184,13 @@ public sealed class MailBody
     private readonly StringBuilder _text = new();
     private readonly StringBuilder _html = new();
 
+    public MailBody Heading(string text)
+    {
+        _text.AppendLine(text.ToUpper(CultureInfo.CurrentCulture)).AppendLine(new string('=', Math.Min(60, text.Length))).AppendLine();
+        _html.Append("<h2 style=\"font-size:17px;margin:26px 0 8px;color:#2f5d8a\">").Append(Enc(text)).Append("</h2>");
+        return this;
+    }
+
     public MailBody Paragraph(string text)
     {
         _text.AppendLine(text).AppendLine();
@@ -185,6 +203,59 @@ public sealed class MailBody
         _text.Append(label).Append(": ").AppendLine(value);
         _html.Append("<p style=\"margin:4px 0\">").Append(Enc(label)).Append(": <strong")
             .Append(monospace ? " style=\"font-family:monospace;font-size:1.1em\"" : "").Append('>').Append(Enc(value)).Append("</strong></p>");
+        return this;
+    }
+
+    /// <summary>A numbered list of steps.</summary>
+    public MailBody Steps(IEnumerable<string> steps)
+    {
+        _html.Append("<ol style=\"padding-left:22px\">");
+        var n = 0;
+        foreach (var step in steps)
+        {
+            _text.Append(++n).Append(". ").AppendLine(step);
+            _html.Append("<li style=\"margin:4px 0\">").Append(Enc(step)).Append("</li>");
+        }
+        _text.AppendLine();
+        _html.Append("</ol>");
+        return this;
+    }
+
+    /// <summary>A bulleted list. Each item has a main text (a link when <c>Url</c> is set) and an optional note after it.</summary>
+    public MailBody Items(IEnumerable<MailItem> items)
+    {
+        _html.Append("<ul style=\"padding-left:22px\">");
+        foreach (var item in items)
+        {
+            _text.Append("- ").Append(item.Text);
+            if (!string.IsNullOrWhiteSpace(item.Note)) _text.Append(" (").Append(item.Note).Append(')');
+            if (!string.IsNullOrWhiteSpace(item.Url)) _text.Append(" ").Append(item.Url);
+            _text.AppendLine();
+            _html.Append("<li style=\"margin:4px 0\">");
+            if (!string.IsNullOrWhiteSpace(item.Url))
+                _html.Append("<a href=\"").Append(Enc(item.Url)).Append("\" style=\"color:#2f5d8a\">").Append(Enc(item.Text)).Append("</a>");
+            else
+                _html.Append(Enc(item.Text));
+            if (!string.IsNullOrWhiteSpace(item.Note)) _html.Append(" <span style=\"color:#666\">· ").Append(Enc(item.Note)).Append("</span>");
+            _html.Append("</li>");
+        }
+        _text.AppendLine();
+        _html.Append("</ul>");
+        return this;
+    }
+
+    /// <summary>A row of figures, such as "Books 120 · Authors 85".</summary>
+    public MailBody Figures(IEnumerable<(string Label, string Value)> figures)
+    {
+        var list = figures.ToList();
+        _text.AppendLine(string.Join("  ·  ", list.Select(f => $"{f.Label}: {f.Value}"))).AppendLine();
+        _html.Append("<table role=\"presentation\" style=\"border-collapse:collapse;margin:8px 0\"><tr>");
+        foreach (var (label, value) in list)
+        {
+            _html.Append("<td style=\"padding:8px 14px 8px 0;vertical-align:top\"><div style=\"font-size:22px;font-weight:600;color:#222\">")
+                .Append(Enc(value)).Append("</div><div style=\"font-size:12px;color:#666\">").Append(Enc(label)).Append("</div></td>");
+        }
+        _html.Append("</tr></table>");
         return this;
     }
 
@@ -204,13 +275,29 @@ public sealed class MailBody
         return this;
     }
 
+    /// <summary>The footer of a scheduled email: why it came, and links to change the choice or stop it.</summary>
+    public MailBody Footer(string why, string settingsLabel, string settingsUrl, string unsubscribeLabel, string unsubscribeUrl)
+    {
+        _text.AppendLine("--").AppendLine(why)
+            .Append(settingsLabel).Append(": ").AppendLine(settingsUrl)
+            .Append(unsubscribeLabel).Append(": ").AppendLine(unsubscribeUrl);
+        _html.Append("<hr style=\"border:none;border-top:1px solid #ddd;margin-top:28px\"><p style=\"font-size:12px;color:#666\">")
+            .Append(Enc(why)).Append("<br><a href=\"").Append(Enc(settingsUrl)).Append("\" style=\"color:#666\">").Append(Enc(settingsLabel))
+            .Append("</a> · <a href=\"").Append(Enc(unsubscribeUrl)).Append("\" style=\"color:#666\">").Append(Enc(unsubscribeLabel)).Append("</a></p>");
+        return this;
+    }
+
     public string Text => _text.ToString().TrimEnd() + "\n";
 
     public string Html =>
         "<!doctype html><html><body style=\"font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.5;color:#222\">"
-        + _html + "</body></html>";
+        + "<div style=\"max-width:640px\">" + _html + "</div></body></html>";
 
-    public OutgoingMail ToMail(string to, string? toName, string subject) => new(to, toName, subject, Text, Html);
+    public OutgoingMail ToMail(string to, string? toName, string subject, string? unsubscribeUrl = null) =>
+        new(to, toName, subject, Text, Html, unsubscribeUrl);
 
     private static string Enc(string s) => WebUtility.HtmlEncode(s);
 }
+
+/// <summary>One line of a list in an email.</summary>
+public sealed record MailItem(string Text, string? Url = null, string? Note = null);

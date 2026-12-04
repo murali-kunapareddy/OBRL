@@ -25,6 +25,8 @@ public class AdminController(
     EmailSettings emailSettings,
     Mailer mailer,
     Notifications notify,
+    DigestSender digests,
+    Microsoft.Extensions.Options.IOptionsMonitor<ObrlOptions> options,
     IStringLocalizer<SharedResource> L) : Controller
 {
     public async Task<IActionResult> Users(string? q, CancellationToken ct)
@@ -189,19 +191,30 @@ public class AdminController(
     public IActionResult Settings()
     {
         var m = mailer.Settings;
+        var o = options.CurrentValue;
         return View(new SettingsVm(idle.Minutes, lending.LoanDays, lending.MaxBooks, new EmailStatusVm(
             mailer.IsConfigured, mailer.IsConfigured ? $"{m.Host}:{m.Port}" : null, m.FromAddress,
-            emailSettings.NotifyUploads, emailSettings.WelcomeUsers)));
+            emailSettings.NotifyUploads, emailSettings.WelcomeUsers,
+            emailSettings.NewBooksDaily, emailSettings.WeeklyDigest, emailSettings.MonthlyDigest, emailSettings.SendHour,
+            HasPublicUrl: !string.IsNullOrWhiteSpace(o.PublicUrl), TimeZone: DigestSchedule.Zone(o.TimeZone).Id)));
     }
 
     /// <summary>Which emails go out. The mail server itself is set in the server's configuration.</summary>
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Email(bool notifyUploads, bool welcomeUsers)
+    public async Task<IActionResult> Email(bool notifyUploads, bool welcomeUsers, bool newBooks, bool weekly, bool monthly, int sendHour)
     {
         var adminId = AccessService.UserId(User);
-        var before = new { emailSettings.NotifyUploads, emailSettings.WelcomeUsers };
+        var before = new
+        {
+            emailSettings.NotifyUploads, emailSettings.WelcomeUsers, NewBooks = emailSettings.NewBooksDaily,
+            Weekly = emailSettings.WeeklyDigest, Monthly = emailSettings.MonthlyDigest, emailSettings.SendHour,
+        };
         await emailSettings.SaveAsync(db, notifyUploads, welcomeUsers, adminId);
-        await log.WriteAsync(ActivityTypes.SettingChanged, adminId, data: new { setting = "Email", before, after = new { notifyUploads, welcomeUsers } });
+        await emailSettings.SaveScheduleAsync(db, newBooks, weekly, monthly, sendHour, adminId);
+        await log.WriteAsync(ActivityTypes.SettingChanged, adminId, data: new
+        {
+            setting = "Email", before, after = new { notifyUploads, welcomeUsers, newBooks, weekly, monthly, sendHour },
+        });
         TempData["Message"] = L["Email settings saved."].Value;
         return RedirectToAction(nameof(Settings), null, "email");
     }
@@ -216,6 +229,20 @@ public class AdminController(
         TempData["Message"] = error is null
             ? L["A test email was sent to {0}. Check the inbox (and the spam folder).", me.Email].Value
             : L["The test email could not be sent: {0}", error].Value;
+        return RedirectToAction(nameof(Settings), null, "email");
+    }
+
+    /// <summary>Sends the signed-in Admin the new books email or a digest as it would look now, to check it.</summary>
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> PreviewEmail(string kind, CancellationToken ct)
+    {
+        if (!EmailKinds.All.Contains(kind)) return BadRequest();
+        var me = await users.GetUserAsync(User);
+        if (me?.Email is null) return NotFound();
+        var error = await digests.PreviewAsync(kind, me.Id, ct);
+        TempData["Message"] = error is null
+            ? L["A preview was sent to {0}. Check the inbox (and the spam folder).", me.Email].Value
+            : L["The preview could not be sent: {0}", error].Value;
         return RedirectToAction(nameof(Settings), null, "email");
     }
 

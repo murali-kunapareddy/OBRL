@@ -23,6 +23,55 @@ public class ApplicationUser : IdentityUser
     /// picks their own password, every page sends them to the change password page.
     /// </summary>
     public bool MustChangePassword { get; set; }
+
+    // ---------- Email notifications the member chose (Email notifications page) ----------
+
+    /// <summary>One email a day listing the books added to the library the day before. Only sent on days with new books.</summary>
+    public bool EmailNewBooks { get; set; } = true;
+
+    /// <summary>A weekly digest (sent on Monday morning for the week before).</summary>
+    public bool EmailWeeklyDigest { get; set; } = true;
+
+    /// <summary>A monthly digest (sent on the 1st for the month before).</summary>
+    public bool EmailMonthlyDigest { get; set; }
+
+    /// <summary>Moderators and Admins: an email for every uploaded book.</summary>
+    public bool EmailUploadNotices { get; set; } = true;
+}
+
+/// <summary>The scheduled emails, as stored in <see cref="EmailDelivery.Kind"/>.</summary>
+public static class EmailKinds
+{
+    public const string NewBooks = "new_books";
+    public const string Weekly = "weekly";
+    public const string Monthly = "monthly";
+
+    public static readonly string[] All = [NewBooks, Weekly, Monthly];
+}
+
+/// <summary>
+/// One scheduled email to one member for one period (a day, week or month). The row is written before the email is
+/// sent, so the same email never goes out twice, even when OBRL restarts in the middle of a run.
+/// </summary>
+public class EmailDelivery
+{
+    /// <summary>One of <see cref="EmailKinds"/>.</summary>
+    public string Kind { get; set; } = "";
+
+    /// <summary>First day of the period the email covers, in the library's time zone.</summary>
+    public DateOnly Period { get; set; }
+
+    public string UserId { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    /// <summary>Set when the mail server accepted the email.</summary>
+    public DateTimeOffset? SentAt { get; set; }
+
+    public int Attempts { get; set; }
+    public DateTimeOffset LastAttemptAt { get; set; } = DateTimeOffset.UtcNow;
+
+    /// <summary>Why the last attempt failed. A failed email is tried again later, up to three times in all.</summary>
+    public string? LastError { get; set; }
 }
 
 public class Category

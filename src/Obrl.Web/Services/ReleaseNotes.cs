@@ -13,6 +13,14 @@ public static class ReleaseNotes
 {
     public static readonly IReadOnlyList<Release> All =
     [
+        new("1.4", new DateOnly(2026, 12, 4), "Email digests and your email choices",
+        [
+            "A daily email lists the books added to the library the day before. It only goes out on days when books were added.",
+            "A weekly digest (Mondays) and a monthly digest (the 1st): new books, your subscriptions, reading and finished books, the most read, most subscribed and top rated books, and the library in numbers.",
+            "Choose the emails you want on the new Email notifications page in the menu. Every scheduled email has an unsubscribe link.",
+            "Admins turn each scheduled email on or off for the whole library, pick the hour they go out, and can send themselves a preview, under Admin > Settings.",
+            "The welcome email for new members has step-by-step instructions for setting up the account.",
+        ]),
         new("1.3", new DateOnly(2026, 12, 2), "Bulk upload and publishing",
         [
             "Admins can upload many books at once under Admin > Bulk upload. Each file becomes a draft titled after its file name, and the details can be filled in later.",

@@ -56,6 +56,36 @@
         <input class="form-check-input" type="checkbox" role="switch" name="welcomeUsers" value="true" id="welcome-users" checked="@Model.Email.WelcomeUsers" />
         <label class="form-check-label" for="welcome-users">@L["Email new members their temporary password and the sign-in link"]</label>
     </div>
+
+    <h3 class="h6 mt-4">@L["Scheduled emails"]</h3>
+    <p class="text-muted small">@L["Members choose which of these they want on their Email notifications page. New members get the new books email and the weekly digest; the monthly digest is theirs to turn on. Turning one off here stops it for everyone."]</p>
+    @if (Model.Email.Configured && !Model.Email.HasPublicUrl)
+    {
+        <div class="alert alert-warning small">@L["Scheduled emails are not sent until Obrl:PublicUrl (the address members open the library at, such as https://books.example.org) is set on the server, because their links must point to the library."]</div>
+    }
+    <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" role="switch" name="newBooks" value="true" id="email-new-books" checked="@Model.Email.NewBooks" />
+        <label class="form-check-label" for="email-new-books">@L["Daily new books email (only on days when books were added)"]</label>
+    </div>
+    <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" role="switch" name="weekly" value="true" id="email-weekly" checked="@Model.Email.Weekly" />
+        <label class="form-check-label" for="email-weekly">@L["Weekly digest (Mondays, for the week before)"]</label>
+    </div>
+    <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" role="switch" name="monthly" value="true" id="email-monthly" checked="@Model.Email.Monthly" />
+        <label class="form-check-label" for="email-monthly">@L["Monthly digest (the 1st, for the month before)"]</label>
+    </div>
+    <div class="mb-3" style="max-width:260px">
+        <label class="form-label small" for="send-hour">@L["Send at"]</label>
+        <select class="form-select" name="sendHour" id="send-hour">
+            @for (var h = 0; h < 24; h++)
+            {
+                <option value="@h" selected="@(h == Model.Email.SendHour)">@($"{h:00}:00")</option>
+            }
+        </select>
+        <div class="form-text">@L["Time zone: {0}", Model.Email.TimeZone]</div>
+    </div>
+
     <div class="d-flex flex-wrap gap-2">
         <button type="submit" class="btn btn-primary">@L["Save"]</button>
         @if (Model.Email.Configured)
@@ -63,4 +93,13 @@
             <button type="submit" class="btn btn-outline-secondary" asp-action="TestEmail" formnovalidate><i class="bi bi-envelope me-1"></i>@L["Send me a test email"]</button>
         }
     </div>
+    @if (Model.Email.Configured)
+    {
+        <p class="text-muted small mt-4 mb-2">@L["Send yourself a preview, with the books and figures up to now:"]</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-sm btn-outline-secondary" asp-action="PreviewEmail" asp-route-kind="@EmailKinds.NewBooks" formnovalidate>@L["New books email"]</button>
+            <button type="submit" class="btn btn-sm btn-outline-secondary" asp-action="PreviewEmail" asp-route-kind="@EmailKinds.Weekly" formnovalidate>@L["Weekly digest"]</button>
+            <button type="submit" class="btn btn-sm btn-outline-secondary" asp-action="PreviewEmail" asp-route-kind="@EmailKinds.Monthly" formnovalidate>@L["Monthly digest"]</button>
+        </div>
+    }
 </form>
