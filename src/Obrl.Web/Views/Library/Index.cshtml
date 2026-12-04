@@ -4,6 +4,17 @@
     var returnUrl = Context.Request.Path + Context.Request.QueryString;
     var covered = Model.Current is not null && Model.IsCovered(Model.Current);
     var direct = Model.Current is not null && Model.SubscribedIds.Contains(Model.Current.Id);
+    var booksTitle = L["{0} books"].Value;
+    var categoryId = Model.Current?.Id;
+    // Clicking the chosen author or publisher again removes it.
+    var authors = new FacetPanelVm("authors", L["Authors"].Value, "bi-person", "author", Url.Action("Authors", "Library")!,
+        L["Search authors"].Value, L["Type 3 or more letters to see every author with those letters in the name."].Value,
+        L["No authors yet."].Value, L["No authors match."].Value, Model.Authors, Model.Author, Model.AuthorName,
+        a => Model.IsChosenAuthor(a.Key), a => Model.Link(categoryId, Model.IsChosenAuthor(a.Key) ? null : a.Key, Model.Publisher, Model.Query, Model.MySubscriptionsOnly), booksTitle);
+    var publishers = new FacetPanelVm("publishers", L["Publishers"].Value, "bi-building", "publisher", Url.Action("Publishers", "Library")!,
+        L["Search publishers"].Value, L["Type 3 or more letters to see every publisher with those letters in the name."].Value,
+        L["No publishers yet."].Value, L["No publishers match."].Value, Model.Publishers, Model.Publisher?.ToString(), Model.PublisherName,
+        p => p.Key == Model.Publisher?.ToString(), p => Model.Link(categoryId, Model.Author, p.Key == Model.Publisher?.ToString() ? null : int.Parse(p.Key), Model.Query, Model.MySubscriptionsOnly), booksTitle);
 }
 <div class="library">
     <aside>
@@ -15,7 +26,7 @@
                 </strong>
                 <i class="bi bi-chevron-down cat-panel-chevron d-lg-none" aria-hidden="true"></i>
             </summary>
-            <a class="all-books-link @(Model.Current is null && !Model.MySubscriptionsOnly && Model.Query is null ? "active" : "")" href="/Library">
+            <a class="all-books-link @(Model.Current is null && !Model.MySubscriptionsOnly && Model.Query is null && Model.FilteredTotal is null ? "active" : "")" href="/Library">
                 <i class="bi bi-collection"></i>
                 <span>@L["All books"]</span>
                 <span class="cat-count">(@Model.TotalBooks)</span>
@@ -29,6 +40,8 @@
                 <div class="cat-tree"><partial name="_CategoryTree" model="@((Model.Roots, Model))" /></div>
             }
         </details>
+        <partial name="_FacetPanel" model="authors" />
+        <partial name="_FacetPanel" model="publishers" />
     </aside>
 
     <section>
@@ -45,7 +58,7 @@
                         }
                         else
                         {
-                            <li class="breadcrumb-item"><a href="/Library?category=@c.Id">@c.Name</a></li>
+                            <li class="breadcrumb-item"><a href="@Model.CategoryLink(c.Id)">@c.Name</a></li>
                         }
                     }
                 </ol>
@@ -65,13 +78,30 @@
                     }
                     else if (Model.Current is not null)
                     {
-                        @Model.Current.Name <span class="title-count">(@Model.CategoryCounts.GetValueOrDefault(Model.Current.Id))</span>
+                        @Model.Current.Name <span class="title-count">(@(Model.FilteredTotal ?? Model.CategoryCounts.GetValueOrDefault(Model.Current.Id)))</span>
                     }
                     else
                     {
-                        @L["All books"] <span class="title-count">(@Model.TotalBooks)</span>
+                        @L["All books"] <span class="title-count">(@(Model.FilteredTotal ?? Model.TotalBooks))</span>
                     }
                 </h1>
+                @if (Model.FilteredTotal is not null)
+                {
+                    <div class="d-flex flex-wrap gap-2 mt-1 mb-2">
+                        @if (Model.Author is not null)
+                        {
+                            <a class="filter-chip" href="@Model.Link(categoryId, null, Model.Publisher, Model.Query, Model.MySubscriptionsOnly)" title="@L["Remove filter"]">
+                                <i class="bi bi-person"></i> @L["Author: {0}", Model.AuthorName!] <i class="bi bi-x-lg" aria-hidden="true"></i>
+                            </a>
+                        }
+                        @if (Model.Publisher is not null)
+                        {
+                            <a class="filter-chip" href="@Model.Link(categoryId, Model.Author, null, Model.Query, Model.MySubscriptionsOnly)" title="@L["Remove filter"]">
+                                <i class="bi bi-building"></i> @L["Publisher: {0}", Model.PublisherName ?? Model.Publisher.ToString()!] <i class="bi bi-x-lg" aria-hidden="true"></i>
+                            </a>
+                        }
+                    </div>
+                }
                 @if (Model.Current?.Description is string d)
                 {
                     <p class="text-muted mb-0">@d</p>
@@ -128,11 +158,11 @@
             <div class="d-flex gap-2 mt-4">
                 @if (Model.Page > 1)
                 {
-                    <a class="btn btn-outline-secondary" href="?category=@Model.Current?.Id&q=@Model.Query&mine=@Model.MySubscriptionsOnly&page=@(Model.Page - 1)">@L["Previous"]</a>
+                    <a class="btn btn-outline-secondary" href="@Model.Link(categoryId, Model.Author, Model.Publisher, Model.Query, Model.MySubscriptionsOnly, Model.Page - 1)">@L["Previous"]</a>
                 }
                 @if (Model.HasMore)
                 {
-                    <a class="btn btn-outline-secondary" href="?category=@Model.Current?.Id&q=@Model.Query&mine=@Model.MySubscriptionsOnly&page=@(Model.Page + 1)">@L["Next"]</a>
+                    <a class="btn btn-outline-secondary" href="@Model.Link(categoryId, Model.Author, Model.Publisher, Model.Query, Model.MySubscriptionsOnly, Model.Page + 1)">@L["Next"]</a>
                 }
             </div>
         }
@@ -140,6 +170,7 @@
 </div>
 
 @section Scripts {
+    <script src="~/js/library-facets.js" asp-append-version="true"></script>
     @if (Model.Overview is { IsEmpty: false })
     {
         <script src="~/lib/chartjs/chart.umd.min.js"></script>

@@ -2504,4 +2504,49 @@
   <data name="Read in this period" xml:space="preserve">
     <value>ಈ ಅವಧಿಯಲ್ಲಿ ಓದಿದವರು</value>
   </data>
+  <data name="Search authors" xml:space="preserve">
+    <value>ಲೇಖಕರನ್ನು ಹುಡುಕಿ</value>
+  </data>
+  <data name="Search publishers" xml:space="preserve">
+    <value>ಪ್ರಕಾಶಕರನ್ನು ಹುಡುಕಿ</value>
+  </data>
+  <data name="Type 3 or more letters to see every author with those letters in the name." xml:space="preserve">
+    <value>ಹೆಸರಿನಲ್ಲಿ ಆ ಅಕ್ಷರಗಳಿರುವ ಎಲ್ಲಾ ಲೇಖಕರನ್ನು ನೋಡಲು 3 ಅಥವಾ ಹೆಚ್ಚು ಅಕ್ಷರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="Type 3 or more letters to see every publisher with those letters in the name." xml:space="preserve">
+    <value>ಹೆಸರಿನಲ್ಲಿ ಆ ಅಕ್ಷರಗಳಿರುವ ಎಲ್ಲಾ ಪ್ರಕಾಶಕರನ್ನು ನೋಡಲು 3 ಅಥವಾ ಹೆಚ್ಚು ಅಕ್ಷರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.</value>
+  </data>
+  <data name="No authors yet." xml:space="preserve">
+    <value>ಇನ್ನೂ ಲೇಖಕರಿಲ್ಲ.</value>
+  </data>
+  <data name="No authors match." xml:space="preserve">
+    <value>ಹೊಂದುವ ಲೇಖಕರಿಲ್ಲ.</value>
+  </data>
+  <data name="No publishers match." xml:space="preserve">
+    <value>ಹೊಂದುವ ಪ್ರಕಾಶಕರಿಲ್ಲ.</value>
+  </data>
+  <data name="Remove filter" xml:space="preserve">
+    <value>ಫಿಲ್ಟರ್ ತೆಗೆದುಹಾಕಿ</value>
+  </data>
+  <data name="Author: {0}" xml:space="preserve">
+    <value>ಲೇಖಕ: {0}</value>
+  </data>
+  <data name="Publisher: {0}" xml:space="preserve">
+    <value>ಪ್ರಕಾಶಕರು: {0}</value>
+  </data>
+  <data name="Find books by author and publisher" xml:space="preserve">
+    <value>ಲೇಖಕ ಮತ್ತು ಪ್ರಕಾಶಕರ ಮೂಲಕ ಪುಸ್ತಕಗಳನ್ನು ಹುಡುಕಿ</value>
+  </data>
+  <data name="The library lists Authors and Publishers below Categories, the 25 with the most books first, with the number of books next to each." xml:space="preserve">
+    <value>ಗ್ರಂಥಾಲಯದಲ್ಲಿ ವರ್ಗಗಳ ಕೆಳಗೆ ಲೇಖಕರು ಮತ್ತು ಪ್ರಕಾಶಕರ ಪಟ್ಟಿಗಳಿವೆ. ಹೆಚ್ಚು ಪುಸ್ತಕಗಳಿರುವ 25 ಮಂದಿ ಮೊದಲು, ಪ್ರತಿಯೊಂದು ಹೆಸರಿನ ಪಕ್ಕದಲ್ಲಿ ಪುಸ್ತಕಗಳ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಕಾಣಿಸುತ್ತಾರೆ.</value>
+  </data>
+  <data name="Click an author or publisher to see their books. It works together with a category, and clicking it again, or the x on the filter above the books, removes it." xml:space="preserve">
+    <value>ಲೇಖಕ ಅಥವಾ ಪ್ರಕಾಶಕರ ಪುಸ್ತಕಗಳನ್ನು ನೋಡಲು ಅವರ ಹೆಸರಿನ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ. ಇದು ವರ್ಗದೊಂದಿಗೆ ಸೇರಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಮತ್ತೆ ಕ್ಲಿಕ್ ಮಾಡಿದರೆ, ಅಥವಾ ಪುಸ್ತಕಗಳ ಮೇಲಿರುವ ಫಿಲ್ಟರ್‌ನ x ಒತ್ತಿದರೆ ಅದು ತೆಗೆದುಹೋಗುತ್ತದೆ.</value>
+  </data>
+  <data name="Type in the box above each list to narrow it. From 3 letters on, every author or publisher with those letters in the name is shown, not just the top 25." xml:space="preserve">
+    <value>ಪಟ್ಟಿಯನ್ನು ಕಿರಿದಾಗಿಸಲು ಅದರ ಮೇಲಿನ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ. 3 ಅಕ್ಷರಗಳಿಂದ, ಮೊದಲ 25 ಮಾತ್ರವಲ್ಲದೆ ಹೆಸರಿನಲ್ಲಿ ಆ ಅಕ್ಷರಗಳಿರುವ ಪ್ರತಿಯೊಬ್ಬ ಲೇಖಕ ಅಥವಾ ಪ್ರಕಾಶಕರು ಕಾಣಿಸುತ್ತಾರೆ.</value>
+  </data>
+  <data name="Author and publisher names show in your language where they were entered in it." xml:space="preserve">
+    <value>ಲೇಖಕ ಮತ್ತು ಪ್ರಕಾಶಕರ ಹೆಸರುಗಳನ್ನು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ನಮೂದಿಸಿದ್ದರೆ ಅವು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲೇ ಕಾಣಿಸುತ್ತವೆ.</value>
+  </data>
 </root>

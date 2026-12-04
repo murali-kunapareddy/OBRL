@@ -81,7 +81,7 @@ public class BuildInfoTests
     public void Version_is_major_minor_and_the_build_number_of_this_build()
     {
         Assert.NotNull(BuildInfo.BuiltAt);
-        Assert.Matches(@"^\d+\.\d+\.[0-9A-F]+$", BuildInfo.Version);
+        Assert.Matches(@"^\d+\.\d+(\.\d+)?\.[0-9A-F]+$", BuildInfo.Version);
         Assert.Equal($"{BuildInfo.MajorMinor}.{BuildInfo.ToBuildNumber(BuildInfo.BuiltAt!.Value)}", BuildInfo.Version);
     }
 }

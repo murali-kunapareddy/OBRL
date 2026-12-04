@@ -1,0 +1,36 @@
+@model FacetPanelVm
+@* A searchable side list. Under 3 letters it filters the names on the page; from 3 letters it asks the server for every match. *@
+<details class="panel p-3 cat-panel facet-panel mt-3" id="@Model.Id" open data-collapse-small
+         data-facet data-facet-endpoint="@Model.Endpoint" data-facet-param="@Model.Param" data-facet-chosen="@Model.ChosenKey"
+         data-facet-books="@Model.BooksTitle">
+    <summary class="d-flex align-items-center justify-content-between gap-2">
+        <strong><i class="bi @Model.Icon me-1 d-lg-none"></i>@Model.Title
+            @if (Model.ChosenName is not null) { <span class="fw-normal text-muted d-lg-none">· @Model.ChosenName</span> }
+        </strong>
+        <i class="bi bi-chevron-down cat-panel-chevron d-lg-none" aria-hidden="true"></i>
+    </summary>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="small text-muted mb-0">@Model.Empty</p>
+    }
+    else
+    {
+        <input type="search" class="form-control form-control-sm" placeholder="@Model.Placeholder" aria-label="@Model.Placeholder"
+               aria-describedby="@(Model.Id)-hint" autocomplete="off" spellcheck="false" data-facet-search />
+        <p class="facet-hint" id="@(Model.Id)-hint">@Model.Hint</p>
+        <ul class="facet-list" data-facet-list aria-live="polite">
+            @foreach (var item in Model.Items)
+            {
+                var chosen = Model.IsChosen(item);
+                <li data-filter-text="@string.Join(" | ", item.Names)">
+                    <a class="@(chosen ? "active" : "")" href="@Model.Href(item)" aria-current="@(chosen ? "true" : null)">
+                        <span class="text-truncate">@item.Name</span>
+                        <span class="cat-count" title="@string.Format(Model.BooksTitle, item.Count)">(@item.Count)</span>
+                        @if (chosen) { <i class="bi bi-x-lg facet-clear" aria-hidden="true"></i> }
+                    </a>
+                </li>
+            }
+        </ul>
+        <p class="small text-muted mb-0" data-facet-empty hidden>@Model.NoMatches</p>
+    }
+</details>

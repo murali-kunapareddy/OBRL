@@ -496,6 +496,29 @@ h1, h2, h3, .serif { font-family: "Literata", Georgia, serif; letter-spacing: -.
 .cat-tree a.active { background: var(--obrl-accent-soft); color: var(--obrl-accent); font-weight: 600; }
 .cat-tree .bi-check-circle-fill { color: var(--obrl-accent); font-size: .8rem; margin-left: auto; }
 
+/* Authors and publishers side lists */
+.facet-hint { font-size: .75rem; color: var(--obrl-muted); margin: .3rem 0 .5rem; line-height: 1.35; }
+.facet-list { list-style: none; margin: 0; padding: 0; max-height: 18rem; overflow-y: auto; }
+.facet-list a {
+    display: flex; align-items: center; gap: .4rem; padding: .3rem .5rem; border-radius: .4rem;
+    color: var(--obrl-text); text-decoration: none; font-size: .92rem; min-width: 0;
+}
+.facet-list a:hover { background: var(--obrl-surface-2); }
+.facet-list a.active { background: var(--obrl-accent-soft); color: var(--obrl-accent); font-weight: 600; }
+.facet-list .facet-clear { font-size: .7rem; flex: none; }
+.facet-panel[aria-busy="true"] .facet-list { opacity: .6; }
+@media (max-width: 991.98px) {
+    .facet-panel { margin-top: .75rem !important; }
+    .facet-list { max-height: 50vh; }
+    .facet-list a { padding: .5rem; }
+}
+.filter-chip {
+    display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem; border-radius: 999px;
+    background: var(--obrl-accent-soft); color: var(--obrl-accent); font-size: .85rem; text-decoration: none; max-width: 100%;
+}
+.filter-chip:hover { filter: brightness(.95); color: var(--obrl-accent); }
+.filter-chip .bi-x-lg { font-size: .7rem; }
+
 .panel {
     background: var(--obrl-surface);
     border: 1px solid var(--obrl-border);

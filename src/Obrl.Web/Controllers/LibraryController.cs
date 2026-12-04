@@ -13,7 +13,7 @@ public class LibraryController(ObrlDbContext db, AccessService access, Lending l
 {
     private const int PageSize = 36;
 
-    public async Task<IActionResult> Index(int? category, string? q, bool mine = false, int page = 1, CancellationToken ct = default)
+    public async Task<IActionResult> Index(int? category, string? q, string? author, int? publisher, bool mine = false, int page = 1, CancellationToken ct = default)
     {
         var userId = AccessService.UserId(User);
         var tree = await CategoryTree.LoadAsync(db, ct);
@@ -28,8 +28,21 @@ public class LibraryController(ObrlDbContext db, AccessService access, Lending l
             books = books.Where(b => b.Categories.Any(bc => bc.Category!.Path.StartsWith(path)));
         }
 
+        // Authors and publishers in the side lists, with the books each has. Choosing one narrows the books, together with a category.
+        var visible = access.VisibleBooks(User);
+        var authors = await LibraryFacets.AuthorsAsync(db, visible, ct);
+        var publishers = await LibraryFacets.PublishersAsync(db, visible, ct);
+        author = string.IsNullOrWhiteSpace(author) ? null : author.Trim();
+        var chosenAuthor = author is null ? null : authors.FirstOrDefault(a => LibraryFacets.AuthorKey(a.Key) == LibraryFacets.AuthorKey(author));
+        var publisherKey = publisher?.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var chosenPublisher = publisherKey is null ? null : publishers.FirstOrDefault(p => p.Key == publisherKey);
+        if (author is not null) books = LibraryFacets.ByAuthor(books, author);
+        if (publisher is int publisherId) books = books.Where(b => b.PublisherId == publisherId);
+
         var readable = access.ReadableBooks(User);
         if (mine) books = books.Where(b => readable.Any(r => r.Id == b.Id));
+        var filtered = author is not null || publisher is not null;
+        int? filteredTotal = filtered ? await books.CountAsync(ct) : null;
 
         // Sort by the title the member sees: the one in their language, or the English one.
         var lang = BookText.CurrentLanguage ?? "";
@@ -83,10 +96,9 @@ public class LibraryController(ObrlDbContext db, AccessService access, Lending l
         }
 
         // Book counts next to each category (its sub categories included) and next to "All books".
-        var visible = access.VisibleBooks(User);
         var links = (await visible.SelectMany(b => b.Categories.Select(c => new { b.Id, c.CategoryId })).ToListAsync(ct))
             .Select(x => (x.Id, x.CategoryId)).ToList();
-        var showOverview = current is null && string.IsNullOrEmpty(search) && !mine && page == 1;
+        var showOverview = current is null && string.IsNullOrEmpty(search) && !mine && !filtered && page == 1;
 
         return View(new LibraryVm
         {
@@ -102,6 +114,15 @@ public class LibraryController(ObrlDbContext db, AccessService access, Lending l
                 .Select(r => new BookCard(r.Id, r.Title, r.Author, r.HasCover, r.Mode, r.CanRead, Rating: r.RatingCount > 0 ? r.RatingAverage : null,
                     Note: notes.GetValueOrDefault(r.Id))).ToList(), ct),
             Query = q,
+            Authors = LibraryFacets.TopWith(authors, chosenAuthor),
+            AuthorTotal = authors.Count,
+            Publishers = LibraryFacets.TopWith(publishers, chosenPublisher),
+            PublisherTotal = publishers.Count,
+            Author = author,
+            AuthorName = chosenAuthor?.Name ?? author,
+            Publisher = publisher,
+            PublisherName = chosenPublisher?.Name,
+            FilteredTotal = filteredTotal,
             MySubscriptionsOnly = mine,
             Page = page,
             HasMore = rows.Count > PageSize,
@@ -110,6 +131,19 @@ public class LibraryController(ObrlDbContext db, AccessService access, Lending l
             MaxBooks = lending.MaxBooks,
         });
     }
+
+    /// <summary>Authors for the library's side list: the top ones, or from <see cref="LibraryFacets.MinSearchLength"/> characters every author whose name contains <paramref name="q"/>.</summary>
+    [HttpGet]
+    public async Task<IActionResult> Authors(string? q, CancellationToken ct) =>
+        FacetJson(LibraryFacets.Search(await LibraryFacets.AuthorsAsync(db, access.VisibleBooks(User), ct), q));
+
+    /// <summary>Publishers for the library's side list, searched the same way as <see cref="Authors"/>.</summary>
+    [HttpGet]
+    public async Task<IActionResult> Publishers(string? q, CancellationToken ct) =>
+        FacetJson(LibraryFacets.Search(await LibraryFacets.PublishersAsync(db, access.VisibleBooks(User), ct), q));
+
+    private JsonResult FacetJson(List<FacetItem> items) =>
+        Json(items.Select(i => new { key = i.Key, name = i.Name, count = i.Count }));
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Subscribe(int id, string? returnUrl, CancellationToken ct)
