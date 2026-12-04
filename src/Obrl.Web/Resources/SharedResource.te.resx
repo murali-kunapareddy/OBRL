@@ -2504,4 +2504,49 @@
   <data name="Read in this period" xml:space="preserve">
     <value>ఈ వ్యవధిలో చదివినవారు</value>
   </data>
+  <data name="Search authors" xml:space="preserve">
+    <value>రచయితలను వెతకండి</value>
+  </data>
+  <data name="Search publishers" xml:space="preserve">
+    <value>ప్రచురణకర్తలను వెతకండి</value>
+  </data>
+  <data name="Type 3 or more letters to see every author with those letters in the name." xml:space="preserve">
+    <value>ఆ అక్షరాలు పేరులో ఉన్న రచయితలందరినీ చూడటానికి 3 లేదా అంతకంటే ఎక్కువ అక్షరాలు టైప్ చేయండి.</value>
+  </data>
+  <data name="Type 3 or more letters to see every publisher with those letters in the name." xml:space="preserve">
+    <value>ఆ అక్షరాలు పేరులో ఉన్న ప్రచురణకర్తలందరినీ చూడటానికి 3 లేదా అంతకంటే ఎక్కువ అక్షరాలు టైప్ చేయండి.</value>
+  </data>
+  <data name="No authors yet." xml:space="preserve">
+    <value>ఇంకా రచయితలు లేరు.</value>
+  </data>
+  <data name="No authors match." xml:space="preserve">
+    <value>సరిపోలే రచయితలు లేరు.</value>
+  </data>
+  <data name="No publishers match." xml:space="preserve">
+    <value>సరిపోలే ప్రచురణకర్తలు లేరు.</value>
+  </data>
+  <data name="Remove filter" xml:space="preserve">
+    <value>ఫిల్టర్ తీసివేయండి</value>
+  </data>
+  <data name="Author: {0}" xml:space="preserve">
+    <value>రచయిత: {0}</value>
+  </data>
+  <data name="Publisher: {0}" xml:space="preserve">
+    <value>ప్రచురణకర్త: {0}</value>
+  </data>
+  <data name="Find books by author and publisher" xml:space="preserve">
+    <value>రచయిత, ప్రచురణకర్త ద్వారా పుస్తకాలను కనుగొనండి</value>
+  </data>
+  <data name="The library lists Authors and Publishers below Categories, the 25 with the most books first, with the number of books next to each." xml:space="preserve">
+    <value>గ్రంథాలయంలో వర్గాల కింద రచయితలు, ప్రచురణకర్తల జాబితాలు ఉంటాయి. ఎక్కువ పుస్తకాలు ఉన్న 25 మంది ముందుగా, ప్రతి పేరు పక్కన పుస్తకాల సంఖ్యతో కనిపిస్తారు.</value>
+  </data>
+  <data name="Click an author or publisher to see their books. It works together with a category, and clicking it again, or the x on the filter above the books, removes it." xml:space="preserve">
+    <value>రచయిత లేదా ప్రచురణకర్త పుస్తకాలను చూడటానికి వారి పేరుపై క్లిక్ చేయండి. ఇది వర్గంతో కలిసి పనిచేస్తుంది. మళ్లీ క్లిక్ చేస్తే, లేదా పుస్తకాల పైన ఉన్న ఫిల్టర్‌పై x నొక్కితే అది తొలగిపోతుంది.</value>
+  </data>
+  <data name="Type in the box above each list to narrow it. From 3 letters on, every author or publisher with those letters in the name is shown, not just the top 25." xml:space="preserve">
+    <value>జాబితాను తగ్గించడానికి దాని పైన ఉన్న పెట్టెలో టైప్ చేయండి. 3 అక్షరాల నుండి, కేవలం మొదటి 25 మందే కాకుండా ఆ అక్షరాలు పేరులో ఉన్న ప్రతి రచయిత లేదా ప్రచురణకర్త కనిపిస్తారు.</value>
+  </data>
+  <data name="Author and publisher names show in your language where they were entered in it." xml:space="preserve">
+    <value>రచయిత, ప్రచురణకర్త పేర్లు మీ భాషలో నమోదు చేసి ఉంటే మీ భాషలోనే కనిపిస్తాయి.</value>
+  </data>
 </root>

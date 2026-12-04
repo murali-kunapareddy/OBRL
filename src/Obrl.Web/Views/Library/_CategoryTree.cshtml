@@ -3,7 +3,7 @@
     @foreach (var c in Model.Nodes)
     {
         <li>
-            <a class="@(Model.Vm.Current?.Id == c.Id ? "active" : "")" href="/Library?category=@c.Id">
+            <a class="@(Model.Vm.Current?.Id == c.Id ? "active" : "")" href="@Model.Vm.CategoryLink(c.Id)">
                 <i class="bi @(c.Children.Count > 0 ? "bi-folder2" : "bi-tag")"></i>
                 <span class="text-truncate">@c.Name</span>
                 <span class="cat-count" title="@L["{0} books", Model.Vm.CategoryCounts.GetValueOrDefault(c.Id)]">(@Model.Vm.CategoryCounts.GetValueOrDefault(c.Id))</span>

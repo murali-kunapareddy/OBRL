@@ -120,7 +120,41 @@ public sealed class LibraryVm
     /// <summary>Charts for the library's front page; null on category, search and subscription pages.</summary>
     public Obrl.Web.Services.LibraryOverview? Overview { get; init; }
 
+    /// <summary>Top authors for the side list (the chosen one included), and how many authors there are in all.</summary>
+    public List<Obrl.Web.Services.FacetItem> Authors { get; init; } = [];
+    public int AuthorTotal { get; init; }
+    public List<Obrl.Web.Services.FacetItem> Publishers { get; init; } = [];
+    public int PublisherTotal { get; init; }
+
+    /// <summary>The author the books are narrowed to (English name, as in the link), and the name shown for it.</summary>
+    public string? Author { get; init; }
+    public string? AuthorName { get; init; }
+    public int? Publisher { get; init; }
+    public string? PublisherName { get; init; }
+
+    /// <summary>Books left after the author or publisher filter (with the category); null when neither is chosen.</summary>
+    public int? FilteredTotal { get; init; }
+
     public bool IsCovered(CategoryNode c) => SubscribedPaths.Any(p => c.Path.StartsWith(p, StringComparison.Ordinal));
+
+    public bool IsChosenAuthor(string key) =>
+        Author is not null && Obrl.Web.Services.LibraryFacets.AuthorKey(Author) == Obrl.Web.Services.LibraryFacets.AuthorKey(key);
+
+    /// <summary>A library link that keeps the chosen category, author and publisher unless told otherwise.</summary>
+    public string Link(int? category, string? author, int? publisher, string? q = null, bool mine = false, int page = 1)
+    {
+        var parts = new List<string>();
+        if (category is int c) parts.Add($"category={c}");
+        if (!string.IsNullOrEmpty(author)) parts.Add("author=" + Uri.EscapeDataString(author));
+        if (publisher is int p) parts.Add($"publisher={p}");
+        if (!string.IsNullOrEmpty(q)) parts.Add("q=" + Uri.EscapeDataString(q));
+        if (mine) parts.Add("mine=true");
+        if (page > 1) parts.Add($"page={page}");
+        return parts.Count == 0 ? "/Library" : "/Library?" + string.Join('&', parts);
+    }
+
+    /// <summary>The same list with a different category (the chosen author and publisher stay).</summary>
+    public string CategoryLink(int? category) => Link(category, Author, Publisher);
 }
 
 public sealed class BookDetailsVm
@@ -473,3 +507,9 @@ public sealed class NotificationPrefsInput
 
 /// <summary>The unsubscribe page. <see cref="Token"/> is null when the link is not valid (or once done).</summary>
 public sealed record UnsubscribeVm(string? Token, string? Kind, string? Email, bool Done);
+
+/// <summary>One searchable side list on the library page (authors or publishers). Texts arrive already translated.</summary>
+public sealed record FacetPanelVm(
+    string Id, string Title, string Icon, string Param, string Endpoint, string Placeholder, string Hint, string Empty, string NoMatches,
+    List<Obrl.Web.Services.FacetItem> Items, string? ChosenKey, string? ChosenName, Func<Obrl.Web.Services.FacetItem, bool> IsChosen,
+    Func<Obrl.Web.Services.FacetItem, string> Href, string BooksTitle);

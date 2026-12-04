@@ -4,8 +4,8 @@ using System.Reflection;
 namespace Obrl.Web.Services;
 
 /// <summary>
-/// The version shown in the footer: major.minor.build, e.g. "1.0.126D67E87988". major.minor comes from
-/// &lt;ObrlVersion&gt; in Obrl.Web.csproj; build is the build time (UTC) written as yyyyMMddHHmmss and converted
+/// The version shown in the footer: major.minor.build, e.g. "1.0.126D67E87988", or major.minor.patch.build for a
+/// small update, e.g. "1.4.1.126D67E87988". major.minor (and the patch) come from &lt;ObrlVersion&gt; in Obrl.Web.csproj; build is the build time (UTC) written as yyyyMMddHHmmss and converted
 /// to hexadecimal, so 2026-11-04 02:39:44 → 20261104023944 → 126D67E87988. Converting the hex back to
 /// decimal gives the build time again.
 /// </summary>

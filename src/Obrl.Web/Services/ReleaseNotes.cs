@@ -13,6 +13,13 @@ public static class ReleaseNotes
 {
     public static readonly IReadOnlyList<Release> All =
     [
+        new("1.4.1", new DateOnly(2026, 12, 4), "Find books by author and publisher",
+        [
+            "The library lists Authors and Publishers below Categories, the 25 with the most books first, with the number of books next to each.",
+            "Click an author or publisher to see their books. It works together with a category, and clicking it again, or the x on the filter above the books, removes it.",
+            "Type in the box above each list to narrow it. From 3 letters on, every author or publisher with those letters in the name is shown, not just the top 25.",
+            "Author and publisher names show in your language where they were entered in it.",
+        ]),
         new("1.4", new DateOnly(2026, 12, 4), "Email digests and your email choices",
         [
             "A daily email lists the books added to the library the day before. It only goes out on days when books were added.",
